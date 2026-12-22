@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
 <link rel="stylesheet" href="/design-system/colors_and_type.css">
 <link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/kanch-shared.css?v=2">
+<link rel="stylesheet" href="/kanch-shared.css?v=3">
 <link rel="stylesheet" href="/lang.css?v=2">
 <script src="/lang.js"></script>
 </head>
@@ -61,7 +61,7 @@
   <div class="wrap">
     <div class="eyebrow page-eyebrow"><span>Free Excel format</span></div>
     <h1>Glass shop bill and quotation format</h1>
-    <p class="tool-lede">See what a glass bill must show. Then download a free Excel file that calculates the sq ft and GST for you.</p>
+    <p class="tool-lede">See what must be on a glass bill, and what often gets left out. The free Excel file works out the sq ft and the GST for you.</p>
   </div>
 </header>
 
@@ -74,32 +74,32 @@
       <li><a href="#download">Free Excel format for a glass quotation or bill</a></li>
       <li><a href="#types">Quotation, proforma, challan and tax invoice</a></li>
       <li><a href="#gst-details">What a GST tax invoice must show</a></li>
-      <li><a href="#mistakes">Common mistakes in glass bills</a></li>
-      <li><a href="#from-excel-to-kanch">When Excel is not sufficient</a></li>
+      <li><a href="#mistakes">What gets left out of glass bills</a></li>
+      <li><a href="#from-excel-to-kanch">When Excel is not enough</a></li>
     </ol>
   </aside>
   <article class="article">
 
     <section id="format">
       <h2>Example of a glass shop bill</h2>
-      <p>A glass bill needs more columns than a normal bill. It must show the size that the customer gave you and the size that you charge.</p>
-      <div class="table-scroll"><table class="data-table">
+      <p>A normal bill has a quantity and a rate. A glass bill has two sizes as well: the one that the customer gave you, and the one that you charge.</p>
+      <div class="table-scroll"><table class="data-table bill-table">
         <thead><tr><th>Glass</th><th>Actual size (in)</th><th class="num">Qty</th><th>Chargeable (in)</th><th class="num">Sq ft</th><th class="num">Rate (₹)</th><th class="num">Amount (₹)</th></tr></thead>
         <tbody><tr><td>1. Toughened glass 12 mm</td><td class="mono">47 3/4 × 24</td><td class="num">3</td><td class="mono">48 × 24</td><td class="num">24.000</td><td class="num">150</td><td class="num">3,600.00</td></tr><tr><td>2. Mirror 6 mm</td><td class="mono">50 1/2 × 24</td><td class="num">2</td><td class="mono">51 × 24</td><td class="num">17.000</td><td class="num">150</td><td class="num">2,550.00</td></tr><tr><td>3. Clear float 5 mm</td><td class="mono">35 1/4 × 23</td><td class="num">4</td><td class="mono">36 × 24</td><td class="num">24.000</td><td class="num">60</td><td class="num">1,440.00</td></tr>
-          <tr><td>Subtotal</td><td></td><td class="num">9</td><td></td><td class="num">65.000</td><td></td><td class="num">7,590.00</td></tr>
-          <tr><td>CGST 9%</td><td></td><td></td><td></td><td></td><td></td><td class="num">683.10</td></tr>
-          <tr><td>SGST 9%</td><td></td><td></td><td></td><td></td><td></td><td class="num">683.10</td></tr>
-          <tr><td>Total</td><td></td><td></td><td></td><td></td><td></td><td class="num">8,956.20</td></tr>
+          <tr class="sum"><td>Subtotal</td><td></td><td class="num">9</td><td></td><td class="num">65.000</td><td></td><td class="num">7,590.00</td></tr>
+          <tr class="sum"><td>CGST 9%</td><td></td><td></td><td></td><td></td><td></td><td class="num">683.10</td></tr>
+          <tr class="sum"><td>SGST 9%</td><td></td><td></td><td></td><td></td><td></td><td class="num">683.10</td></tr>
+          <tr class="sum"><td>Total</td><td></td><td></td><td></td><td></td><td></td><td class="num">8,956.20</td></tr>
         </tbody>
       </table></div>
-      <p>This example rounds each side up to a multiple of 3 inches. The rates are examples only.</p>
+      <p>Here, each side is rounded up to a multiple of 3 inches. The rates are examples only.</p>
     </section>
 
     <section id="download">
       <h2>Free Excel format for a glass quotation or bill</h2>
-      <p>This Excel file calculates the chargeable size, sq ft, amount and GST. Type the sizes, quantity and rate. You can type a fraction as <span class="mono">47 3/4</span>, with a space before the fraction.</p>
+      <p>Type the size, quantity and rate. The file gives you the chargeable size, sq ft, amount and GST. Type a fraction as <span class="mono">47 3/4</span>, with a space before the fraction.</p>
       <a class="dl-btn" href="/assets/glass-bill-format.xlsx" download>Download the Excel format</a>
-      <p>To change the multiple or the GST rate, change the yellow cells at the top of the file.</p>
+      <p>Do you use a different multiple or GST rate? Change the yellow cells at the top of the file.</p>
     </section>
 
     <section id="types">
@@ -107,22 +107,22 @@
       <div class="table-scroll"><table class="data-table">
         <thead><tr><th>Document</th><th>When a glass shop uses it</th></tr></thead>
         <tbody>
-          <tr><td>Quotation</td><td>Before the order, to tell the customer the price.</td></tr>
-          <tr><td>Proforma invoice (PI)</td><td>Before you cut the glass, so that the customer can approve the sizes and pay an advance.</td></tr>
-          <tr><td>Delivery challan</td><td>With the vehicle, to list the pieces that you send.</td></tr>
-          <tr><td>GST tax invoice</td><td>For the sale. This is the bill for GST.</td></tr>
+          <tr><td>Quotation</td><td>Before the order, when the customer asks for the price.</td></tr>
+          <tr><td>Proforma invoice (PI)</td><td>Before you cut the glass, so that the customer approves the sizes and pays the advance.</td></tr>
+          <tr><td>Delivery challan</td><td>With the vehicle, as the list of the pieces in it.</td></tr>
+          <tr><td>GST tax invoice</td><td>For the sale. This is the GST bill.</td></tr>
         </tbody>
       </table></div>
     </section>
 
     <section id="gst-details">
       <h2>What a GST tax invoice must show</h2>
-      <p><a href="https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule46_v1.00.html">Rule 46 of the CGST Rules</a> gives the full list. These are the main items for a glass shop:</p>
+      <p>The full list is in <a href="https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule46_v1.00.html">Rule 46 of the CGST Rules</a>. For a glass shop, these are the main items:</p>
       <ul>
         <li>Your name, address and GSTIN.</li>
         <li>An invoice number of not more than 16 characters. Each number must be different in a financial year.</li>
         <li>The date of the invoice.</li>
-        <li>The name and address of the customer, and the GSTIN if the customer is registered.</li>
+        <li>The name, address and GSTIN of a registered customer. For a customer without GSTIN, the name and address if the bill is ₹50,000 or more before tax, or if the customer asks.</li>
         <li>The <a href="/glass-hsn-code-gst-rate.html">HSN code of the glass</a>, the description, the quantity and the unit.</li>
         <li>The taxable value, the tax rate and the tax amount.</li>
         <li>The place of supply and the state, for a sale to a different state.</li>
@@ -132,24 +132,24 @@
     </section>
 
     <section id="mistakes">
-      <h2>Common mistakes in glass bills</h2>
+      <h2>What gets left out of glass bills</h2>
       <ul>
-        <li><strong>Only one size on the bill.</strong> If you show only the chargeable size, the customer can think that the glass has the wrong size.</li>
-        <li><strong>A mix of mm and inches.</strong> Write the unit in the heading of the column.</li>
-        <li><strong>Polish in sq ft.</strong> Polish is work on the edge, so most shops charge it per running foot.</li>
-        <li><strong>Holes and cutouts that are not on the bill.</strong> Give each its own line or column.</li>
+        <li><strong>The second size.</strong> If only the chargeable size is on the bill, the customer measures the glass at home and thinks that you sent the wrong size.</li>
+        <li><strong>The unit.</strong> Is 1200 in mm, or is it a mistake? Write mm or inches in the heading of the column.</li>
+        <li><strong>The polish.</strong> It is work on the edge, so most shops charge it by the running foot. If you charge it by the sq ft, the polish on a long, thin piece comes out too low.</li>
+        <li><strong>Holes and cutouts.</strong> Give each its own column. 4 holes in each of 10 pieces is 40 holes. At ₹25, that is ₹1,000, and it is easy to write only 4.</li>
       </ul>
       <p>To check one piece, use the <a href="/glass-area-calculator.html">glass square feet calculator</a>.</p>
     </section>
 
     <section id="from-excel-to-kanch">
-      <h2>When Excel is not sufficient</h2>
-      <p>An Excel file is good for a few bills in a month. It does not keep your customers, bill numbers and rates together. <a href="/">Kanch is billing software for glass shops</a>. It gives each PI a number, keeps your rates, and makes the PI, challan and GST invoice from the same sizes.</p>
+      <h2>When Excel is not enough</h2>
+      <p>If you make a few bills in a month, an Excel file is fine. Then the work grows. Which file has the last PI number? Which one has the new rate? The driver needs a challan, and somebody types the sizes again. <a href="/">Kanch is billing software for glass shops</a>. The number, the rate and the sizes are in one place, and the PI, challan and GST bill come from the same rows.</p>
     </section>
 
     <div class="cta-card">
-      <h2>Make glass bills in Kanch</h2>
-      <p>Kanch calculates the chargeable size, polish, holes, cutouts and GST for each piece. Use it free for 7 days. You do not need a card.</p>
+      <h2>Take the last bill you sent. Make it again in Kanch.</h2>
+      <p>Type the sizes as they are on the slip. Chargeable size, polish, holes and cutouts go into the total. Then put the two totals side by side. Free for 7 days, no card.</p>
       <a class="cta-btn" href="https://app.kanch.app">Try Kanch free →</a>
       <a class="cta-link" href="/">See how Kanch works</a>
     </div>
@@ -165,7 +165,7 @@
           <span class="brand-mark"></span>
           <span translate="no">kanch</span>
         </a>
-        <p>Billing software for the glass trade. Made for shops that bill in fractions and polish edges.</p>
+        <p>Billing software for glass shops that write sizes in fractions and charge for polish by the foot.</p>
       </div>
       <div class="footer-col">
         <h2>Product</h2>

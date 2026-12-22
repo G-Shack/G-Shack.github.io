@@ -92,3 +92,13 @@ A glass product name keeps ग्लास (टफन ग्लास, फ्ल
 - Do not add a claim, drop a condition, or make a promise stronger. "Not yet" stays "अभी नहीं".
 - In a page title and description, keep the words that people type in Google: "Glass billing software", "Glass HSN code", "GST rate", "Excel". People search in English letters.
 - Tags such as <0>…</0> and <0/> must all be there. Put them around the Hindi words with the same meaning. They can change places.
+
+## 5. How a line must sound (both languages)
+- Model line from the owner: "जैसे आप कांच का कोटेशन बनाते हैं, Kanch वैसे ही काम करता है". Start with the person (आप), then use an active verb. Do not start with an abstract noun or a passive verb.
+- Write the Hindi line from the idea, not from the English sentence. Then read it aloud. If a shop owner would not say it on the phone, write it again.
+- A heading is a thing that people say or think in the shop: "माल तो पूरा गया। बिल में सब चढ़ा?"
+- Do not tell the reader to use Kanch. Show what goes wrong in the shop today, with real numbers that the reader can check. Then show how the same work looks in Kanch.
+- No claim without proof: no shop counts, no hours saved, no testimonials, no old price that nobody paid, no "never", "always" or "error-free".
+- The cutting optimizer is not in the app. Each line about it says so. Its screen is the "Cutting Plan". The drawing that people can use today is the "cutting drawing" (कटिंग की ड्रॉइंग). Do not mix the two names.
+- Do not put "Kanch" and "कांच" side by side.
+- One order is the sample on the whole homepage: PI 26-Jun/2, Darshan Steel, 68.000 sq ft, ₹9,440. If you change one number, change the table, the drawing, the three documents and the steps.

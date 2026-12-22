@@ -330,7 +330,21 @@ a:hover { color: var(--ink); }
 /* ---------- Cutting Plan preview page ---------- */
 .kp-stage { max-width: 1240px; padding-top: 40px; padding-bottom: 24px; }
 @media (max-width: 560px) {
-  .table-scroll .data-table { min-width: 440px; }
-  .table-scroll .data-table th, .table-scroll .data-table td { padding: 12px 8px; }
-  .table-scroll .data-table td:first-child { width: 130px; }
+  /* Tables fit the phone. A hidden column looks like missing data. */
+  .table-scroll .data-table { min-width: 0; }
+  .table-scroll .data-table th, .table-scroll .data-table td { padding: 12px 6px; }
+  .table-scroll .data-table th { letter-spacing: 0.04em; }
+  /* Sample bill, 7 columns: the glass name goes on its own line above the numbers. */
+  .bill-table tr { display: grid; grid-template-columns: 11ch 20px minmax(7ch, 54px) 6ch 22px 8ch; justify-content: space-between; column-gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--rule-2); font-family: var(--mono); font-size: 11px; }
+  .bill-table tr:last-child { border-bottom: 0; }
+  .table-scroll .bill-table th, .table-scroll .bill-table td { padding: 0; border: 0; white-space: nowrap; }
+  .table-scroll .bill-table th { font-family: var(--font-sans); font-size: 9.5px; letter-spacing: 0; text-transform: none; white-space: normal; }
+  .bill-table td:first-child { grid-column: 1 / -1; margin-bottom: 6px; font-family: var(--font-sans); font-size: 14px; }
+  .bill-table th:first-child { display: none; }
+  .bill-table tr:not(.sum) > :nth-child(3) { text-align: center; }
+  .bill-table .sum { display: flex; justify-content: space-between; }
+  .bill-table .sum td:first-child { margin: 0; }
+  .bill-table .sum td:not(:first-child):not(:last-child) { display: none; }
+  .bill-table .sum td:last-child { font-size: 13px; }
+  .bill-table .sum:last-child td { font-weight: 600; color: var(--ink); }
 }
