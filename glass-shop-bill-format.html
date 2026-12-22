@@ -30,8 +30,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
 <link rel="stylesheet" href="/design-system/colors_and_type.css">
-<link rel="stylesheet" href="/kanch-shared.css">
-<link rel="stylesheet" href="/lang.css">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/kanch-shared.css?v=2">
+<link rel="stylesheet" href="/lang.css?v=2">
 <script src="/lang.js"></script>
 </head>
 <body>
@@ -42,16 +43,16 @@
       <span class="brand-mark"></span>
       <span translate="no">kanch</span>
     </a>
-    <ul class="nav-links has-home">
+    <ul class="nav-links">
       <li class="nav-home"><a href="/">← Home</a></li>
       <li><a href="/glass-cutting-software.html">Glass cutting</a></li>
       <li><a href="/glass-area-calculator.html">Sq ft calculator</a></li>
-      <li><a href="/glass-shop-bill-format.html">Bill format</a></li>
+      <li><a href="/glass-shop-bill-format.html" aria-current="page">Bill format</a></li>
       <li><a href="/glass-hsn-code-gst-rate.html">HSN codes</a></li>
     </ul>
     <div class="nav-end">
       <div class="lang" role="group" aria-label="Language"><a translate="no" href="/glass-shop-bill-format.html" hreflang="en-IN" lang="en" aria-current="true">EN</a><a translate="no" href="/hi/glass-shop-bill-format.html" hreflang="hi-IN" lang="hi">हिंदी</a></div>
-      <a href="https://app.kanch.app" class="nav-back">Try Kanch free →</a>
+      <a href="https://app.kanch.app" class="nav-cta">Try Kanch free →</a>
     </div>
   </div>
 </nav>
@@ -84,7 +85,7 @@
       <p>A glass bill needs more columns than a normal bill. It must show the size that the customer gave you and the size that you charge.</p>
       <div class="table-scroll"><table class="data-table">
         <thead><tr><th>Glass</th><th>Actual size (in)</th><th class="num">Qty</th><th>Chargeable (in)</th><th class="num">Sq ft</th><th class="num">Rate (₹)</th><th class="num">Amount (₹)</th></tr></thead>
-        <tbody><tr><td>1. Toughened glass 12 mm</td><td>47 3/4 × 24</td><td class="num">3</td><td>48 × 24</td><td class="num">24.000</td><td class="num">150</td><td class="num">3,600.00</td></tr><tr><td>2. Mirror 6 mm</td><td>50 1/2 × 24</td><td class="num">2</td><td>51 × 24</td><td class="num">17.000</td><td class="num">150</td><td class="num">2,550.00</td></tr><tr><td>3. Clear float 5 mm</td><td>35 1/4 × 23</td><td class="num">4</td><td>36 × 24</td><td class="num">24.000</td><td class="num">60</td><td class="num">1,440.00</td></tr>
+        <tbody><tr><td>1. Toughened glass 12 mm</td><td class="mono">47 3/4 × 24</td><td class="num">3</td><td class="mono">48 × 24</td><td class="num">24.000</td><td class="num">150</td><td class="num">3,600.00</td></tr><tr><td>2. Mirror 6 mm</td><td class="mono">50 1/2 × 24</td><td class="num">2</td><td class="mono">51 × 24</td><td class="num">17.000</td><td class="num">150</td><td class="num">2,550.00</td></tr><tr><td>3. Clear float 5 mm</td><td class="mono">35 1/4 × 23</td><td class="num">4</td><td class="mono">36 × 24</td><td class="num">24.000</td><td class="num">60</td><td class="num">1,440.00</td></tr>
           <tr><td>Subtotal</td><td></td><td class="num">9</td><td></td><td class="num">65.000</td><td></td><td class="num">7,590.00</td></tr>
           <tr><td>CGST 9%</td><td></td><td></td><td></td><td></td><td></td><td class="num">683.10</td></tr>
           <tr><td>SGST 9%</td><td></td><td></td><td></td><td></td><td></td><td class="num">683.10</td></tr>
@@ -147,7 +148,7 @@
     </section>
 
     <div class="cta-card">
-      <h2>Make glass bills in Kanch.</h2>
+      <h2>Make glass bills in Kanch</h2>
       <p>Kanch calculates the chargeable size, polish, holes, cutouts and GST for each piece. Use it free for 7 days. You do not need a card.</p>
       <a class="cta-btn" href="https://app.kanch.app">Try Kanch free →</a>
       <a class="cta-link" href="/">See how Kanch works</a>
@@ -172,7 +173,7 @@
           <li><a href="/">Glass billing software</a></li>
           <li><a href="/#features">Features</a></li>
           <li><a href="/#pricing">Pricing</a></li>
-          <li><a href="/#download">Downloads</a></li>
+          <li><a href="/#download">Download for Windows</a></li>
         </ul>
       </div>
       <div class="footer-col">

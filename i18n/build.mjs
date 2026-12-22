@@ -136,7 +136,7 @@ function localizeLinks($) {
 /* The Hindi legal pages say which language is binding. The English pages do not need this note. */
 const LEGAL = new Set(['privacy.html', 'terms.html']);
 const legalNote = f => `
-    <div class="note"><span class="note-mono">ध्यान दें</span>यह हिंदी अनुवाद आपकी सुविधा के लिए है। अगर हिंदी और अंग्रेज़ी में कोई फर्क हो, तो <a href="/${f}" hreflang="en-IN">English पेज</a> ही मान्य होगा।</div>
+    <div class="note"><span class="note-mono">ध्यान दें</span>यह हिंदी अनुवाद आपकी सुविधा के लिए है। अगर हिंदी और अंग्रेज़ी में कोई फर्क हो, तो <a href="/${f}" hreflang="en-IN">अंग्रेज़ी पेज</a> ही मान्य होगा।</div>
 `;
 
 /* ---- extract ---- */
@@ -173,6 +173,23 @@ function problems(en, hi) {
   return p;
 }
 
+/* ---- the menu bar and the footer must be the same on all pages ---- */
+function frameProblems() {
+  const p = [], first = {};
+  for (const f of pages) {
+    const $ = cheerio.load(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+    $('.nav [aria-current="page"]').removeAttr('aria-current');
+    $('.nav .lang a').removeAttr('href');
+    const same = (what, sel) => {
+      const html = squash($.html($(sel))); first[what] ??= { f, html };
+      if (!html) p.push(`${f}: no ${what}`); else if (html !== first[what].html) p.push(`${f}: the ${what} is different from ${first[what].f}`);
+    };
+    same('footer', 'footer'); same('logo', '.nav .brand-mark'); same('language switch', '.nav .lang'); same('bar button', '.nav .nav-end .nav-cta');
+    if (f !== 'index.html') same('menu bar', '.nav'); // the landing page has links to its own sections
+  }
+  return p;
+}
+
 /* ---- build ---- */
 async function build(check, draft) {
   const resources = { hi: Object.fromEntries(['common', ...pages.map(ns)].map(n => [n, readLocale(n)])) };
@@ -180,7 +197,7 @@ async function build(check, draft) {
     lng: 'hi', fallbackLng: false, resources, ns: Object.keys(resources.hi), defaultNS: 'common',
     keySeparator: false, nsSeparator: false, returnEmptyString: false, interpolation: { prefix: '{{{{', suffix: '}}}}', escapeValue: false },
   });
-  const errors = []; const out = {};
+  const errors = frameProblems(); const out = {};
   for (const f of pages) {
     const $ = translatePage(f, raw => {
       const k = squash(raw).trim();

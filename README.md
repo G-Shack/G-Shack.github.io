@@ -10,7 +10,8 @@ The web app is at https://app.kanch.app.
 - `glass-cutting-software.html`, `cutting-plan-preview.css`: preview of the Cutting Plan screen. The markup and styles are an export of the real `CuttingPlanEditor` in `kanch-react`. Export them again when that screen changes. Do not draw a different screen here.
 - `glass-shop-bill-format.html`, `glass-hsn-code-gst-rate.html`: guides.
 - `privacy.html`, `terms.html`, `support.html`: legal and support pages.
-- `kanch-shared.css`: styles for all pages except the landing page.
+- `site.css`: the menu bar, the footer, the page width, the small labels and the FAQ list of all pages. Change these styles only here.
+- `kanch-shared.css`: styles for the content of all pages except the landing page.
 - `design-system/`: brand tokens and logos.
 - `assets/`: PNG icons, the social image and the Excel bill format.
 - `robots.txt`, `sitemap.xml`, `404.html`: files for search engines.
@@ -31,6 +32,12 @@ When you change an English page:
 - An element with `translate="no"` stays in English. Use it for app screens and sample bills, because the app is in English.
 - A script can have translatable text in `/*i18n*/{ JSON }/*end*/`.
 - `lang.js` and `lang.css`: the language switch and the styles for Hindi text.
+
+## Menu bar and footer
+- All pages have the same footer. All pages except the landing page have the same menu bar: `← Home`, the four tool pages, the language switch and `Try Kanch free →`. The landing page has links to its own sections in the same bar.
+- Copy the bar and the footer from `glass-cutting-software.html`. Only `aria-current="page"` and the two addresses of the language switch are different on each page.
+- `npm run build` stops if the bar or the footer of one page is different.
+- When you change a CSS file, increase its `?v=` number in all pages, because browsers keep the old file for a short time.
 
 ## Rules
 - When you add a page, add the English and Hindi URLs to `sitemap.xml` and link to it from a page. Copy the language switch and the `hreflang` tags from another page.

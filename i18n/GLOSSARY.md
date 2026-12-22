@@ -13,7 +13,7 @@ Nobody uses a Hindi word for these, or the word is a name that the user must fin
 - Short forms: PDF, PI, GST, CGST, SGST, IGST, GSTIN, HSN, SAC, QR, FAQ, A4, URL, .exe
 - `email` and email addresses
 - Units: mm, sq ft, sq m, kg, ft (in a sentence, "inch" is इंच and "feet" is फीट)
-- Names of buttons, menus, tabs, fields and statuses in the app, exactly as on the screen: Settings, Chargeable Rules, New invoice, Optimize, Input, Layouts, Summary, Leftovers, Actual L. The app is in English, so a Hindi name would send the user to a button that does not exist.
+- Names of buttons, menus, tabs, fields and statuses in the app, exactly as on the screen: Settings, Chargeable rules, New invoice, Optimize, Input, Layouts, Summary, Leftovers, Actual L. The app is in English, so a Hindi name would send the user to a button that does not exist.
 - Laws and official titles: "CGST Rules का Rule 46"
 
 A Hindi ending goes after the English word with a space: "App में", "PDF पर", "Kanch का".

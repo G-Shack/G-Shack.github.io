@@ -1,0 +1,121 @@
+/* ─────────────────────────────────────────────────────────
+   Kanch: the menu bar and the footer. All pages use this file,
+   the landing page included. Do not add bar or footer styles
+   to a page or to kanch-shared.css.
+   ───────────────────────────────────────────────────────── */
+
+/* ───── Page width: the logo stays in the same place on all pages ───── */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+@media (max-width: 640px) { .wrap { padding: 0 20px; } }
+
+/* ───── Menu bar ───── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250, 249, 246, 0.88);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 64px; }
+.brand {
+  display: inline-flex; align-items: center; gap: 9px; flex: none;
+  font-family: var(--font-sans); font-weight: 600; font-size: 19px; line-height: 1.6; letter-spacing: -0.02em;
+  color: var(--ink-900); text-decoration: none;
+}
+.brand:hover { color: var(--ink-900); }
+.brand-mark { width: 24px; height: 24px; flex: none; background: url('/design-system/assets/logo-mark.svg') center / contain no-repeat; }
+.nav-links { display: flex; gap: 28px; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.6; }
+.nav-links a { color: var(--fg-secondary); font-weight: 500; text-decoration: none; white-space: nowrap; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--brand); }
+.nav-links .nav-home a { color: var(--ink-900); font-weight: 600; }
+.nav-links .nav-home a:hover { color: var(--brand); }
+.nav-end { display: flex; align-items: center; gap: 14px; flex: none; }
+.nav-cta, .nav-win {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; white-space: nowrap;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: 0.01em; text-decoration: none;
+  border: 1px solid var(--brand); border-radius: var(--radius-md); transition: background 0.2s, border-color 0.2s;
+}
+.nav-cta { background: var(--brand); color: var(--fg-on-brand); }
+.nav-cta:hover { background: var(--brand-hover); color: var(--fg-on-brand); }
+.nav-win { background: var(--bg-surface); color: var(--fg-primary); border-color: var(--border-default); }
+.nav-win:hover { border-color: var(--border-strong); color: var(--fg-primary); }
+.nav-win .winmark { width: 15px; height: 15px; flex: none; }
+:is(a, button, summary):focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+:is(footer, .cta-card) a:focus-visible { outline-color: #fff; }
+
+/* ───── Language switch ───── */
+.lang { display: inline-flex; flex: none; padding: 2px; border: 1px solid var(--border-default); border-radius: var(--radius-full); background: var(--bg-surface); }
+.lang a { display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: var(--radius-full); font-family: var(--font-sans); font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: 0; color: var(--fg-secondary); text-decoration: none; white-space: nowrap; }
+.lang a:hover { color: var(--brand); }
+.lang a[aria-current] { background: var(--ink-900); color: #fff; }
+.nav .lang a:focus-visible { outline-offset: 2px; }
+
+/* ───── Phone menu (landing page) ───── */
+.hamb { display: none; }
+.mobile-menu { display: none; }
+
+/* ───── Small screens ───── */
+@media (max-width: 1060px) {
+  /* Subpages keep the Home link. The landing page has the phone menu. */
+  .nav-links li:not(.nav-home), .nav-win { display: none; }
+  .hamb { display: inline-flex; padding: 0; background: none; border: 0; color: var(--ink-800); cursor: pointer; }
+  .nav.menu-open .hamb { color: var(--brand); }
+  .nav.menu-open .mobile-menu {
+    display: flex; flex-direction: column; padding: 8px 20px 18px; max-height: calc(100vh - 65px); overflow-y: auto;
+    background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle); box-shadow: var(--shadow-md);
+  }
+  .mobile-menu a { padding: 13px 4px; font-size: var(--fs-lg); font-weight: 500; color: var(--fg-primary); text-decoration: none; border-bottom: 1px solid var(--border-subtle); }
+  .mobile-menu .mm-cta { margin-top: 12px; padding: 14px; text-align: center; font-weight: 600; background: var(--brand); color: var(--fg-on-brand); border-radius: var(--radius-md); border-bottom: 0; }
+}
+@media (max-width: 480px) {
+  .nav-inner, .nav-end { gap: 8px; }
+  .lang a { height: 26px; padding: 0 8px; font-size: 12px; }
+  .nav-cta { padding: 7px 10px; font-size: 12px; }
+}
+@media (max-width: 430px) { .nav-inner:has(.nav-home) .brand > span:not(.brand-mark) { display: none; } }
+@media (max-width: 374px) { .nav-inner:has(.hamb) .nav-cta { display: none; } }
+@media (max-width: 350px) { .nav-cta { display: none; } }
+
+/* ───── Footer ───── */
+footer { background: var(--ink-900); padding: 56px 0 32px; font-family: var(--font-sans); line-height: 1.6; }
+.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 40px; border-bottom: 1px solid var(--ink-700); }
+@media (max-width: 720px) { .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; } }
+footer .brand, footer .brand:hover { color: #fff; }
+.footer-brand-block .brand { font-size: 28px; margin-bottom: 16px; }
+.footer-brand-block p { margin: 0; max-width: 280px; color: var(--ink-300); font-size: 14px; line-height: 1.5; }
+.footer-col h2 { margin: 0 0 18px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; line-height: 1.6; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-400); }
+.footer-col ul { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.footer-col a { color: var(--ink-200); font-size: 14px; text-decoration: none; overflow-wrap: anywhere; transition: color 0.2s; }
+.footer-col a:hover { color: #fff; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 24px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--ink-400); }
+.footer-bottom span:nth-child(2) { color: var(--glass-300); }
+
+/* ───── Small label above a heading ───── */
+.eyebrow { font-family: var(--font-mono); font-size: 11px; font-weight: 500; line-height: 1.6; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-tertiary); }
+.page-eyebrow, .eyebrow:has(.mk) { display: inline-flex; align-items: center; gap: 12px; }
+.page-eyebrow::before, .eyebrow .mk { content: ""; flex: none; width: 24px; height: 1px; background: var(--fg-secondary); }
+
+/* ───── Questions that open (landing page and support) ───── */
+.faq { max-width: 860px; margin-top: 40px; border-top: 1px solid var(--border-subtle); }
+.faq details { border-bottom: 1px solid var(--border-subtle); }
+.faq summary { display: flex; align-items: center; gap: 14px; padding: 22px 4px; cursor: pointer; list-style: none; font-family: var(--font-sans); font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--ink-900); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: var(--radius-sm); }
+.faq .qn { flex: none; font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--brand); }
+.faq .pm { flex: none; margin-left: auto; font-size: 20px; font-weight: 400; line-height: 1; color: var(--fg-tertiary); transition: transform 0.2s ease; }
+.faq details[open] .pm { transform: rotate(45deg); }
+.faq .ans { max-width: 68ch; padding: 0 4px 24px 47px; font-size: 15px; line-height: 1.65; color: var(--fg-secondary); }
+.faq .ans p { margin: 0 0 12px; }
+.faq .ans p:last-child { margin-bottom: 0; }
+
+/* ───── Link inside a text on the landing page ───── */
+.tlink { color: var(--fg-link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.tlink:hover { color: var(--ink-800); }
+
+/* A jump to a section stops with its heading below the menu bar. */
+@media (max-width: 700px) { .sup-section, .band { scroll-margin-top: 24px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .faq .pm { transition: none; }
+}

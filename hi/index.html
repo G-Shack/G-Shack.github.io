@@ -30,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Tiro+Devanagari+Hindi&amp;display=swap">
 <link rel="stylesheet" href="/design-system/colors_and_type.css">
+<link rel="stylesheet" href="/site.css">
 <style>
   .opt-shot{margin-top:40px;}
   *{box-sizing:border-box;margin:0;padding:0;}
@@ -39,28 +40,9 @@
   a{color:inherit;text-decoration:none;}
   ::selection{background:var(--glass-200);}
 
-  .wrap{max-width:1200px;margin:0 auto;padding:0 32px;}
   .mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
   .it{font-family:var(--font-display);font-style:italic;font-weight:400;}
-  .eyebrow{font-family:var(--font-sans);font-weight:600;font-size:var(--fs-xs);
-    letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--brand);
-    display:inline-flex;align-items:center;gap:8px;}
-  .eyebrow .mk{width:6px;height:6px;border-radius:var(--radius-full);background:var(--brand);
-    box-shadow:0 0 0 4px var(--glass-50);}
-  .eyebrow.muted{color:var(--fg-tertiary);}
-  .eyebrow.muted .mk{background:var(--ink-300);box-shadow:0 0 0 4px var(--ink-50);}
 
-  /* ---------- nav ---------- */
-  header.nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,0.82);
-    backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--border-subtle);}
-  .nav-in{display:flex;align-items:center;gap:28px;height:64px;}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:var(--fs-xl);
-    letter-spacing:-0.02em;color:var(--ink-900);}
-  .brand svg{width:26px;height:26px;display:block;}
-  .brand .dot{width:5px;height:5px;border-radius:50%;background:var(--brand);margin-left:-3px;align-self:flex-end;margin-bottom:7px;}
-  .nav-links{display:flex;gap:26px;margin-left:auto;}
-  .nav-links a{font-size:var(--fs-sm);color:var(--fg-secondary);font-weight:500;transition:color var(--dur-fast) var(--ease-out);}
-  .nav-links a:hover{color:var(--fg-primary);}
   .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans);font-weight:600;
     font-size:var(--fs-sm);border-radius:var(--radius-md);padding:10px 16px;cursor:pointer;border:1px solid transparent;
     transition:transform var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);}
@@ -70,20 +52,6 @@
   .btn-ghost{background:var(--bg-surface);color:var(--fg-primary);border-color:var(--border-default);}
   .btn-ghost:hover{border-color:var(--border-strong);background:var(--paper-50);}
   .btn-lg{padding:14px 22px;font-size:var(--fs-md);}
-  .nav .btn{margin-left:4px;}
-  .nav-cta{margin-left:0;}
-  .hamb{display:none;}
-
-  /* mobile slide-down menu */
-  .mobile-menu{display:none;flex-direction:column;background:var(--bg-surface);
-    border-bottom:1px solid var(--border-subtle);box-shadow:var(--shadow-md);padding:8px 20px 18px;}
-  .mobile-menu a{padding:13px 4px;font-size:var(--fs-lg);font-weight:500;color:var(--fg-primary);
-    border-bottom:1px solid var(--border-subtle);}
-  .mobile-menu a:last-child{border-bottom:0;}
-  .mobile-menu .mm-cta{margin-top:12px;background:var(--brand);color:var(--fg-on-brand);
-    text-align:center;font-weight:600;border-radius:var(--radius-md);padding:14px;border-bottom:0;}
-  header.nav.menu-open .mobile-menu{display:flex;}
-  header.nav.menu-open .hamb{color:var(--brand);}
   .hero{position:relative;padding:84px 0 64px;overflow:hidden;}
   .hero::before{content:"";position:absolute;inset:0;z-index:0;
     background:
@@ -196,7 +164,10 @@
   @media(max-width:1000px){.guides .feat-grid{grid-template-columns:1fr 1fr;}}
   @media(max-width:560px){.guides .feat-grid{grid-template-columns:1fr;}}
   .guides .feat h3{margin-top:14px;}
-  .guides .feat h3 a{color:var(--fg-link);text-decoration:underline;text-underline-offset:3px;}
+  .guides .feat{position:relative;}
+  .guides .feat h3 a:hover{color:var(--fg-link);}
+  .guides .feat .fno{color:var(--brand);}
+  .guides .feat h3 a::after{content:"";position:absolute;inset:0;} /* the whole card is the link */
   .feat h3{font-family:var(--font-sans);font-weight:600;font-size:var(--fs-xl);letter-spacing:-0.01em;color:var(--ink-900);}
   .feat p{font-size:var(--fs-sm);line-height:1.6;color:var(--fg-secondary);margin-top:8px;}
 
@@ -264,34 +235,12 @@
   .price .note{font-size:var(--fs-xs);color:var(--fg-tertiary);margin-top:12px;text-align:center;}
   .price.feat-plan .note{color:var(--glass-200);}
 
-  /* faq */
-  .faq{margin-top:40px;border-top:1px solid var(--border-subtle);max-width:860px;}
-  details{border-bottom:1px solid var(--border-subtle);}
-  details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:22px 4px;
-    font-size:var(--fs-lg);font-weight:600;color:var(--ink-900);}
-  details summary::-webkit-details-marker{display:none;}
-  details summary .qn{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--brand);font-weight:500;}
-  details summary .pm{margin-left:auto;color:var(--fg-tertiary);font-size:var(--fs-2xl);font-weight:400;transition:transform var(--dur-base) var(--ease-out);line-height:1;}
-  details[open] summary .pm{transform:rotate(45deg);}
-  details .ans{padding:0 4px 24px 44px;font-size:var(--fs-md);line-height:1.65;color:var(--fg-secondary);max-width:64ch;}
-
   /* final cta */
   .cta{position:relative;text-align:center;padding:96px 0;background:radial-gradient(70% 120% at 50% 0%, var(--glass-50), transparent 70%);}
   .cta h2{font-family:var(--font-sans);font-weight:600;font-size:clamp(34px,4.6vw,60px);line-height:1.05;letter-spacing:-0.03em;color:var(--ink-900);}
   .cta h2 .it{font-weight:400;}
   .cta p{font-size:var(--fs-lg);color:var(--fg-secondary);margin:18px auto 0;max-width:48ch;line-height:1.6;}
   .cta .hero-cta{justify-content:center;}
-
-  /* footer */
-  footer{background:var(--ink-900);color:var(--glass-50);padding:60px 0 36px;}
-  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;}
-  .foot-brand .brand{color:#fff;}
-  .foot-brand p{font-size:var(--fs-sm);color:var(--ink-300);line-height:1.6;margin-top:16px;max-width:34ch;}
-  .foot-col h4{font-size:var(--fs-2xs);text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-400);font-weight:600;margin-bottom:14px;}
-  .foot-col a,.foot-col span{display:block;font-size:var(--fs-sm);color:var(--ink-200);margin-bottom:10px;transition:color var(--dur-fast) var(--ease-out);}
-  .foot-col a:hover{color:#fff;}
-  .foot-base{display:flex;justify-content:space-between;align-items:center;margin-top:48px;padding-top:24px;
-    border-top:1px solid var(--ink-700);font-family:var(--font-mono);font-size:var(--fs-2xs);color:var(--ink-400);flex-wrap:wrap;gap:12px;}
 
   /* ---------- responsive ---------- */
   @media (max-width:980px){
@@ -303,18 +252,8 @@
     .sys-row{grid-template-columns:48px 1fr;}
     .sys-row .demo{grid-column:1 / -1;}
     .price-wrap{grid-template-columns:minmax(0,1fr);}
-    .foot-grid{grid-template-columns:1fr 1fr;gap:30px;}
-  }
-  /* collapse the nav to a hamburger early enough that the links + buttons never overflow */
-  @media (max-width:1020px){
-    .nav-links{display:none;}
-    .nav .btn-ghost.nav-cta{display:none;}
-    .nav .lang{margin-left:auto;}
-    .nav-in{gap:14px;}
-    .hamb{display:inline-flex;background:none;border:0;color:var(--ink-800);cursor:pointer;margin-left:0;}
   }
   @media (max-width:640px){
-    .wrap{padding:0 20px;}
     .hero{padding:56px 0 48px;}
     .trust .sep{display:none;}
     .hero-stats{gap:20px 24px;flex-wrap:wrap;}
@@ -322,13 +261,16 @@
     .feat-grid{grid-template-columns:1fr;}
     .float-frac{right:-4px;top:-16px;}
     .float-due{left:-6px;}
-    .foot-grid{grid-template-columns:1fr;}
     section.band{padding:64px 0;}
     .pi-summary{grid-template-columns:1fr 1fr;}
     /* keep the hero invoice mock inside the screen: drop low-value columns + fit the rest */
     .grid-tbl{table-layout:fixed;}
     .grid-tbl .hide-sm{display:none;}
-    .grid-tbl th,.grid-tbl td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .grid-tbl th,.grid-tbl td{padding-left:7px;padding-right:7px;}
+    .grid-tbl th:first-child,.grid-tbl td:first-child{width:11%;padding-left:14px;}
+    .grid-tbl th:nth-child(2){width:33%;}
+    .grid-tbl th:nth-child(5){width:12%;}
+    .pi-summary .c.net{grid-column:1 / -1;}
   }
 
   /* ============================================================
@@ -345,7 +287,6 @@
   .btn-win .winmark{width:16px;height:16px;flex:0 0 auto;}
   .btn-win .sub{font-weight:500;font-size:var(--fs-2xs);color:var(--ink-300);letter-spacing:0.02em;margin-left:2px;}
   /* nav download = lighter, ghost+glyph so the teal primary stays loudest */
-  .btn-ghost .winmark{width:15px;height:15px;flex:0 0 auto;color:var(--ink-700);}
 
   /* ---- Trust / outcome strip under the hero ------------------ */
   .trust{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:30px;}
@@ -635,39 +576,41 @@
     .keypad .k.half::after,.kp-screen .field .care,.docstack .hint3d .pulse{animation:none;}
     .doc3d{transition:none;}
   }
+  /* spacing */
+  .winfeat{margin-top:48px;}
+  .winfeat .wbody .tag{padding:0;}
+  .meas .ml{gap:10px;}
+  .meas .ml .val{text-align:right;}
 </style>
 <link rel="stylesheet" href="/cutting-plan-preview.css?v=2">
-<link rel="stylesheet" href="/lang.css">
+<link rel="stylesheet" href="/lang.css?v=2">
 <script src="/lang.js"></script>
 </head>
 <body>
 
 <!-- ============ NAV ============ -->
 <header class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Kanch होम"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <linearGradient id="nf" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#168A80"></stop><stop offset="100%" stop-color="#0D5853"></stop></linearGradient>
-        </defs>
-        <path d="M14 10 L54 6 L50 54 L10 58 Z" fill="url(#nf)"></path>
-        <path d="M14 10 L54 6 L52.6 12 L13.4 16 Z" fill="#3CA197" opacity="0.55"></path>
-        <g stroke="#FAF9F6" stroke-width="3.4" stroke-linecap="square" fill="none"><line x1="22" y1="18" x2="20" y2="50"></line><line x1="42" y1="16" x2="21" y2="34"></line><line x1="21" y1="34" x2="44" y2="50"></line></g>
-      </svg> kanch<span class="dot"></span></a>
-    <nav class="nav-links">
-      <a href="#features">फीचर</a>
-      <a href="#drawing">ड्रॉइंग</a>
-      <a href="/hi/glass-cutting-software.html">ऑप्टिमाइज़र</a>
-      <a href="#guides">टूल</a>
-      <a href="#pricing">कीमत</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <div class="lang" role="group" aria-label="भाषा"><a translate="no" href="/" hreflang="en-IN" lang="en">EN</a><a translate="no" href="/hi/" hreflang="hi-IN" lang="hi" aria-current="true">हिंदी</a></div>
-    <a class="btn btn-ghost nav-cta" href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download="">
-      <svg class="winmark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.4 10.3 4.3v6.9H3V5.4Zm8.4-1.2L21 3v8.2h-9.6V4.2ZM3 12.8h7.3v6.9L3 18.6v-5.8Zm8.4 0H21V21l-9.6-1.4v-6.8Z"></path></svg>
-      <span class="win-txt">Windows</span>
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark"></span>
+      <span translate="no">kanch</span>
     </a>
-    <a class="btn btn-primary" href="https://app.kanch.app">App खोलें&nbsp;→</a>
-    <button class="hamb" id="hambBtn" aria-label="मेन्यू खोलें" aria-expanded="false" aria-controls="mobileMenu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+    <nav aria-label="मुख्य मेन्यू">
+      <ul class="nav-links">
+        <li><a href="#features">फीचर</a></li>
+        <li><a href="#drawing">ड्रॉइंग</a></li>
+        <li><a href="/hi/glass-cutting-software.html">कांच की कटिंग</a></li>
+        <li><a href="#guides">टूल</a></li>
+        <li><a href="#pricing">कीमत</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="भाषा"><a translate="no" href="/" hreflang="en-IN" lang="en">EN</a><a translate="no" href="/hi/" hreflang="hi-IN" lang="hi" aria-current="true">हिंदी</a></div>
+      <a class="nav-win" href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download=""><svg class="winmark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.4 10.3 4.3v6.9H3V5.4Zm8.4-1.2L21 3v8.2h-9.6V4.2ZM3 12.8h7.3v6.9L3 18.6v-5.8Zm8.4 0H21V21l-9.6-1.4v-6.8Z"></path></svg>Windows</a>
+      <a href="https://app.kanch.app" class="nav-cta">Kanch फ्री आज़माएं&nbsp;→</a>
+      <button class="hamb" id="hambBtn" aria-label="मेन्यू खोलें" aria-expanded="false" aria-controls="mobileMenu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+    </div>
   </div>
   <nav class="mobile-menu" id="mobileMenu" aria-label="मोबाइल मेन्यू">
     <a href="#system">काम का तरीका</a>
@@ -681,7 +624,7 @@
     <a href="#pricing">कीमत</a>
     <a href="#faq">FAQ</a>
     <a href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download="">↓ Windows के लिए डाउनलोड करें</a>
-    <a class="mm-cta" href="https://app.kanch.app">App खोलें&nbsp;→</a>
+    <a class="mm-cta" href="https://app.kanch.app">Kanch फ्री आज़माएं&nbsp;→</a>
   </nav>
 </header>
 
@@ -755,7 +698,7 @@
 <section class="band alt" id="system">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow muted"><span class="mk"></span>§01 · काम का तरीका</span>
+      <span class="eyebrow"><span class="mk"></span>काम का तरीका</span>
       <h2>कांच का कोटेशन जैसे बनता है, <span class="it">Kanch वैसे ही चलता है</span></h2>
       <p>आम इनवॉइस App के लिए कांच बिल की बस एक लाइन है। Kanch के लिए कांच एक नाप है। चार्जेबल साइज़, पॉलिश और एरिया का जो हिसाब आप कागज़ पर लगाते हैं, Kanch वही हिसाब लगाता है।</p>
     </div>
@@ -763,7 +706,7 @@
     <div class="sys">
       <div class="sys-row">
         <span class="sys-no">01.01</span>
-        <div><h3>इंच और फ्रैक्शन</h3><p>नंबर वाले कीपैड पर ½ का बटन है। <span class="mono">36</span> लिखें, <span class="mono">½</span> दबाएं, फिर फ्रैक्शन चुनें। डेसिमल साइज़, एरिया और टोटल Kanch निकाल देता है। कैलकुलेटर की ज़रूरत नहीं। <span style="color:var(--brand);font-weight:600;">आज़माकर देखें&nbsp;→</span></p></div>
+        <div><h3>इंच और फ्रैक्शन</h3><p>नंबर वाले कीपैड पर ½ का बटन है। <span class="mono">36</span> लिखें, <span class="mono">½</span> दबाएं, फिर फ्रैक्शन चुनें। डेसिमल साइज़, एरिया और टोटल Kanch निकाल देता है। कैलकुलेटर की ज़रूरत नहीं। <span class="tlink">आज़माकर देखें&nbsp;→</span></p></div>
         <div class="demo">
           <div class="kp" id="kp">
             <div translate="no" class="kp-screen">
@@ -781,11 +724,11 @@
 
       <div class="sys-row">
         <span class="sys-no">01.02</span>
-        <div><h3>चार्जेबल रूल, आपकी बिलिंग के हिसाब से</h3><p>हर साइड को मल्टीपल तक ऊपर राउंड करें, तय नाप जोड़ें या परसेंट जोड़ें। रूल चुनें। इसके बाद आप जो रो जोड़ेंगे, Kanch उन पर यही रूल लगाएगा। <a href="/hi/glass-area-calculator.html" style="color:var(--brand);font-weight:600;">कैलकुलेटर आज़माएं&nbsp;→</a></p></div>
+        <div><h3>चार्जेबल रूल, आपकी बिलिंग के हिसाब से</h3><p>हर साइड को मल्टीपल तक ऊपर राउंड करें, तय नाप जोड़ें या परसेंट जोड़ें। रूल चुनें। इसके बाद आप जो रो जोड़ेंगे या बदलेंगे, Kanch उन पर यही रूल लगाएगा। <a href="/hi/glass-area-calculator.html" class="tlink">कैलकुलेटर आज़माएं&nbsp;→</a></p></div>
         <div class="demo">
           <div class="meas">
-            <div class="ml"><span class="lab">असली</span><span class="val">35 1/4 × 23 in</span></div>
-            <div class="ml c"><span class="lab">चार्जेबल</span><span class="val">36 × 24 in</span></div>
+            <div class="ml"><span class="lab">असली</span><span class="val">35 1/4 × 23 इंच</span></div>
+            <div class="ml c"><span class="lab">चार्जेबल</span><span class="val">36 × 24 इंच</span></div>
           </div>
           <div class="row" style="margin-top:14px;gap:8px;flex-wrap:wrap;">
             <span class="tag rule">3″ का मल्टीपल</span><span class="tag actual">2″ जोड़ें</span><span class="tag actual">5% जोड़ें</span>
@@ -798,7 +741,7 @@
         <div><h3>पॉलिश, होल और कटआउट एक ही रो में</h3><p>जिन साइड पर पॉलिश करनी है, उन्हें चुनें। Kanch रनिंग फीट निकालकर आपका पॉलिश रेट लगा देता है। होल और कटआउट के रेट अलग होते हैं।</p></div>
         <div class="demo">
           <div class="meas">
-            <div class="ml"><span class="lab">पॉलिश L + B</span><span class="val">14.5 rft × ₹10 = ₹145</span></div>
+            <div class="ml"><span class="lab">पॉलिश L + B</span><span class="val">14.5 फीट × ₹10 = ₹145</span></div>
             <div class="ml"><span class="lab">होल × 4</span><span class="val">₹100</span></div>
             <div class="ml"><span class="lab">कटआउट × 1</span><span class="val">₹50</span></div>
             <div class="ml c"><span class="lab">लेबर</span><span class="val">₹295</span></div>
@@ -813,7 +756,7 @@
 <section class="band" id="features">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow muted"><span class="mk"></span>§02 · फीचर</span>
+      <span class="eyebrow"><span class="mk"></span>फीचर</span>
       <h2>कांच की दुकान के काम के फीचर</h2>
       <p>हमने Kanch को कांच के डीलरों और मैन्युफैक्चरर के साथ मिलकर बनाया है। हर फीचर कांच की दुकान के काम से निकला है।</p>
     </div>
@@ -880,7 +823,7 @@
 <section class="band alt" id="drawing">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow"><span class="mk"></span>§03 · कटिंग प्लान की ड्रॉइंग</span>
+      <span class="eyebrow"><span class="mk"></span>कटिंग प्लान की ड्रॉइंग</span>
       <h2>कटिंग की ड्रॉइंग बनाएं, <span class="it">बिल के साथ भेजें</span></h2>
       <p>Kanch में कांच के लिए ड्रॉइंग एडिटर है। अपने पीस सही स्केल में A4 पेज पर रखें और हर किनारे पर नाप लिखें। Kanch ड्रॉइंग को PI की PDF में जोड़ देता है। इससे ग्राहक और कारीगर, दोनों को एक ही साइज़ दिखते हैं।</p>
     </div>
@@ -971,7 +914,7 @@
 <section class="band" id="inside">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow muted"><span class="mk"></span>§04 · App के अंदर</span>
+      <span class="eyebrow"><span class="mk"></span>App के अंदर</span>
       <h2>पहली रो से <span class="it">तैयार डॉक्यूमेंट तक</span></h2>
       <p>नया PI खोलें, ग्राहक का नाम लिखें और रो जोड़ें। आप लिखते जाते हैं, Kanch टोटल निकालता जाता है। एक ही डेटा से <b>प्रोफॉर्मा इनवॉइस</b>, <b>डिलीवरी चालान</b> और <b>GST टैक्स इनवॉइस</b> बना सकते हैं।</p>
     </div>
@@ -979,7 +922,7 @@
       <div class="steps">
         <div class="step"><span class="n">01</span><div class="b"><strong>PI / 26-27 / 002 · Darshan Steel</strong><span>ग्राहक या प्रोजेक्ट का नाम लिखें। बाद में इसी नाम से ढूंढ सकते हैं।</span></div></div>
         <div class="step"><span class="n">02</span><div class="b"><strong>8 आइटम · 68.000 sq ft · ₹10,200.00</strong><span>आपके लिखते ही टोटल बदलता है।</span></div></div>
-        <div class="step"><span class="n">03</span><div class="b"><strong>Standard Rate चुना हुआ</strong><span>आप जो रो जोड़ेंगे, उनके लिए चार्जेबल रूल चुनें।</span></div></div>
+        <div class="step"><span class="n">03</span><div class="b"><strong>Standard Rate चुना हुआ</strong><span>आप जो रो जोड़ेंगे या बदलेंगे, उनके लिए चार्जेबल रूल चुनें।</span></div></div>
         <div class="step"><span class="n">04</span><div class="b"><strong>½ वाला खास कीपैड</strong><span>रो में फ्रैक्शन वाले इंच लिखें।</span></div></div>
         <div class="step"><span class="n">05</span><div class="b"><strong>एक क्लिक&nbsp;→ PDF</strong><span>PDF पर आपका लोगो और बैंक डिटेल आती है।</span></div></div>
       </div>
@@ -1087,7 +1030,7 @@
 <section class="band alt" id="download">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow muted"><span class="mk"></span>§05 · कहां-कहां चलता है</span>
+      <span class="eyebrow"><span class="mk"></span>कहां-कहां चलता है</span>
       <h2>दुकान में वेब, ऑफिस में <span class="it">Windows</span></h2>
       <p>सभी डिवाइस पर एक ही अकाउंट चलाएं। Kanch कंप्यूटर, टैबलेट या फोन के ब्राउज़र में चलता है। ऑफिस के लिए Windows App भी है।</p>
     </div>
@@ -1117,19 +1060,19 @@
         <div class="di"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
         <h3>कंप्यूटर पर वेब</h3>
         <p>15 कॉलम का पूरा ग्रिड, साइड पैनल और ड्रॉइंग एडिटर इस्तेमाल करें।</p>
-        <a class="lk" href="https://app.kanch.app">app.kanch.app ↳</a>
+        <a class="lk" href="https://app.kanch.app">ब्राउज़र में खोलें&nbsp;→</a>
       </div>
       <div class="dev">
         <div class="di"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="10" y1="18" x2="14" y2="18"></line></svg></div>
         <h3>टैबलेट पर वेब</h3>
         <p>दुकान में काम करते हुए ग्रिड स्क्रोल करें और फ्रैक्शन कीपैड पर टैप करें।</p>
-        <a class="lk" href="https://app.kanch.app">टैबलेट पर खोलें ↳</a>
+        <a class="lk" href="https://app.kanch.app">टैबलेट पर खोलें&nbsp;→</a>
       </div>
       <div class="dev">
         <div class="di"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg></div>
         <h3>फोन पर वेब</h3>
         <p>कीपैड स्क्रीन पर नीचे ही रहता है। ड्रॉइंग एडिटर के लिए टैबलेट या कंप्यूटर इस्तेमाल करें।</p>
-        <a class="lk" href="https://app.kanch.app">फोन पर खोलें ↳</a>
+        <a class="lk" href="https://app.kanch.app">फोन पर खोलें&nbsp;→</a>
       </div>
     </div>
   </div>
@@ -1139,7 +1082,7 @@
 <section class="band" id="pricing">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow muted"><span class="mk"></span>§06 · कीमत</span>
+      <span class="eyebrow"><span class="mk"></span>कीमत</span>
       <h2>शुरुआत फ्री, <span class="it">फिर करीब ₹60 रोज़</span></h2>
       <p>Google से साइन इन करें और Kanch 7 दिन फ्री चलाएं। कार्ड की ज़रूरत नहीं है। ट्रायल के बाद, साल का पेमेंट एक साथ करने पर प्लान <b style="color:var(--fg-primary);">₹1,833 महीना</b> पड़ता है। हर महीने पेमेंट करने पर ₹2,199 महीना।</p>
       <div class="bill-toggle reveal" id="billToggle" role="group" aria-label="महीने का या साल का प्लान">
@@ -1183,7 +1126,7 @@
 <section class="band guides" id="guides">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow muted"><span class="mk"></span>फ्री टूल और गाइड</span>
+      <span class="eyebrow"><span class="mk"></span>फ्री टूल और गाइड</span>
       <h2>कांच के कारोबार के टूल</h2>
       <p>ये पेज आप बिना अकाउंट के इस्तेमाल कर सकते हैं।</p>
     </div>
@@ -1199,14 +1142,14 @@
         <p>कांच के पीस का असली एरिया, चार्जेबल साइज़, पॉलिश के रनिंग फीट, वज़न और कीमत निकालें।</p>
       </article>
       <article class="feat">
-        <span class="fno">गाइड</span>
-        <h3><a href="/hi/glass-hsn-code-gst-rate.html">कांच के HSN कोड और GST रेट</a></h3>
-        <p>फ्लोट ग्लास, टफन ग्लास, लैमिनेटेड ग्लास, मिरर और इंसुलेटेड ग्लास यूनिट का HSN कोड देखें।</p>
-      </article>
-      <article class="feat">
         <span class="fno">Excel फॉर्मेट</span>
         <h3><a href="/hi/glass-shop-bill-format.html">कांच की दुकान का बिल फॉर्मेट</a></h3>
         <p>कांच के कोटेशन या बिल का फ्री Excel फॉर्मेट डाउनलोड करें। इसमें sq ft और GST के फॉर्मूले लगे हैं।</p>
+      </article>
+      <article class="feat">
+        <span class="fno">गाइड</span>
+        <h3><a href="/hi/glass-hsn-code-gst-rate.html">कांच के HSN कोड और GST रेट</a></h3>
+        <p>फ्लोट ग्लास, टफन ग्लास, लैमिनेटेड ग्लास, मिरर और इंसुलेटेड ग्लास यूनिट का HSN कोड देखें।</p>
       </article>
     </div>
   </div>
@@ -1216,9 +1159,9 @@
 <section class="band alt" id="faq">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow muted"><span class="mk"></span>§07 · सवाल</span>
+      <span class="eyebrow"><span class="mk"></span>सवाल</span>
       <h2>कांच की दुकानों के सवाल</h2>
-      <p>अगर आपका सवाल यहां नहीं है, तो <a href="mailto:kanch.help@gmail.com" style="color:var(--fg-link);font-weight:500;">kanch.help@gmail.com</a> पर email करें। हम हर मैसेज पढ़ते हैं।</p>
+      <p>अगर आपका सवाल यहां नहीं है, तो <a href="mailto:kanch.help@gmail.com" class="tlink">kanch.help@gmail.com</a> पर email करें। हम हर मैसेज पढ़ते हैं।</p>
     </div>
     <div class="faq">
       <details open="">
@@ -1227,7 +1170,7 @@
       </details>
       <details>
         <summary><span class="qn">Q.02</span>चार्जेबल साइज़ के रूल कैसे काम करते हैं?<span class="pm">+</span></summary>
-        <div class="ans">रूल असली साइज़ को उस साइज़ में बदलता है, जिसका आप बिल बनाते हैं। रूल हर साइड को मल्टीपल तक ऊपर राउंड कर सकता है, तय नाप जोड़ सकता है या परसेंट जोड़ सकता है। ग्रिड में असली साइज़ और चार्जेबल साइज़ साथ में दिखते हैं। उदाहरण हमारे <a href="/hi/glass-area-calculator.html" style="color:var(--fg-link);font-weight:500;">कांच के sq ft कैलकुलेटर</a> में देखें।</div>
+        <div class="ans">रूल असली साइज़ को उस साइज़ में बदलता है, जिसका आप बिल बनाते हैं। रूल हर साइड को मल्टीपल तक ऊपर राउंड कर सकता है, तय नाप जोड़ सकता है या परसेंट जोड़ सकता है। ग्रिड में असली साइज़ और चार्जेबल साइज़ साथ में दिखते हैं। उदाहरण हमारे <a href="/hi/glass-area-calculator.html" class="tlink">कांच के sq ft कैलकुलेटर</a> में देखें।</div>
       </details>
       <details>
         <summary><span class="qn">Q.03</span>क्या मेरा डेटा सभी डिवाइस पर सिंक होगा?<span class="pm">+</span></summary>
@@ -1251,11 +1194,11 @@
       </details>
       <details>
         <summary><span class="qn">Q.08</span>क्या Windows कंप्यूटर के लिए App है?<span class="pm">+</span></summary>
-        <div class="ans">हां। Windows App में वही ग्रिड, फ्रैक्शन और PDF हैं, जो वेब App में हैं। नया वर्ज़न अपने आप इंस्टॉल हो जाता है। इसके लिए इंटरनेट चाहिए। <a href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download="" style="color:var(--fg-link);font-weight:500;">.exe डाउनलोड करें&nbsp;→</a></div>
+        <div class="ans">हां। Windows App में वही ग्रिड, फ्रैक्शन और PDF हैं, जो वेब App में हैं। नया वर्ज़न अपने आप इंस्टॉल हो जाता है। इसके लिए इंटरनेट चाहिए। <a href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download="" class="tlink">.exe डाउनलोड करें&nbsp;→</a></div>
       </details>
       <details>
         <summary><span class="qn">Q.09</span>क्या Kanch में कांच की कटिंग का ऑप्टिमाइज़र है?<span class="pm">+</span></summary>
-        <div class="ans">अभी नहीं। ऑप्टिमाइज़र अभी बन रहा है। फिलहाल Kanch में कटिंग प्लान की ड्रॉइंग है, जो आप हाथ से बनाते हैं। पढ़ें कि <a href="/hi/glass-cutting-software.html" style="color:var(--fg-link);font-weight:500;">कांच की कटिंग का ऑप्टिमाइज़र कैसे काम करता है</a>, और इसे रिलीज़ से पहले आज़माने के लिए हमें लिखें।</div>
+        <div class="ans">अभी नहीं। ऑप्टिमाइज़र अभी बन रहा है। फिलहाल Kanch में कटिंग प्लान की ड्रॉइंग है, जो आप हाथ से बनाते हैं। पढ़ें कि <a href="/hi/glass-cutting-software.html" class="tlink">कांच की कटिंग का ऑप्टिमाइज़र कैसे काम करता है</a>, और इसे रिलीज़ से पहले आज़माने के लिए हमें लिखें।</div>
       </details>
     </div>
   </div>
@@ -1267,9 +1210,9 @@
     <h2>कांच का अगला बिल <span class="it">Kanch में बनाएं</span></h2>
     <p>ब्राउज़र में Kanch खोलें और Google से साइन इन करें। पहले 7 दिन फ्री हैं।</p>
     <div class="hero-cta">
-      <a class="btn btn-primary btn-lg" href="https://app.kanch.app">वेब App खोलें&nbsp;→</a>
+      <a class="btn btn-primary btn-lg" href="https://app.kanch.app">वेब पर Kanch खोलें&nbsp;→</a>
       <a class="btn btn-win btn-lg" href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download=""><svg class="winmark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.4 10.3 4.3v6.9H3V5.4Zm8.4-1.2L21 3v8.2h-9.6V4.2ZM3 12.8h7.3v6.9L3 18.6v-5.8Zm8.4 0H21V21l-9.6-1.4v-6.8Z"></path></svg> Windows के लिए डाउनलोड करें</a>
-      <a class="btn btn-ghost btn-lg" href="/hi/support.html">हमसे बात करें</a>
+      <a class="btn btn-ghost btn-lg" href="/hi/support.html">सपोर्ट से संपर्क करें</a>
     </div>
   </div>
 </section>
@@ -1278,42 +1221,45 @@
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="#top"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M14 10 L54 6 L50 54 L10 58 Z" fill="#168A80"></path>
-            <g stroke="#FAF9F6" stroke-width="3.4" stroke-linecap="square" fill="none"><line x1="22" y1="18" x2="20" y2="50"></line><line x1="42" y1="16" x2="21" y2="34"></line><line x1="21" y1="34" x2="44" y2="50"></line></g>
-          </svg> kanch<span class="dot"></span></a>
+    <div class="footer-top">
+      <div class="footer-brand-block">
+        <a href="/hi/" class="brand">
+          <span class="brand-mark"></span>
+          <span translate="no">kanch</span>
+        </a>
         <p>कांच के कारोबार के लिए बिलिंग सॉफ्टवेयर। उन दुकानों के लिए, जहां बिल फ्रैक्शन में बनता है और किनारों पर पॉलिश होती है।</p>
       </div>
-      <div class="foot-col">
-        <h4>प्रोडक्ट</h4>
-        <a href="#system">काम का तरीका</a>
-        <a href="#features">फीचर</a>
-        <a href="#drawing">कटिंग प्लान की ड्रॉइंग</a>
-        <a href="#inside">App के अंदर</a>
-        <a href="#pricing">कीमत</a>
-        <a href="/hi/glass-cutting-software.html">कांच की कटिंग का सॉफ्टवेयर</a>
-        <a href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download="">Windows के लिए डाउनलोड करें</a>
+      <div class="footer-col">
+        <h2>प्रोडक्ट</h2>
+        <ul>
+          <li><a href="/hi/">कांच का बिलिंग सॉफ्टवेयर</a></li>
+          <li><a href="/hi/#features">फीचर</a></li>
+          <li><a href="/hi/#pricing">कीमत</a></li>
+          <li><a href="/hi/#download">Windows के लिए डाउनलोड करें</a></li>
+        </ul>
       </div>
-      <div class="foot-col">
-        <h4>सपोर्ट</h4>
-        <a href="/hi/glass-area-calculator.html">कांच का sq ft कैलकुलेटर</a>
-        <a href="/hi/glass-shop-bill-format.html">कांच के बिल का फॉर्मेट</a>
-        <a href="/hi/glass-hsn-code-gst-rate.html">कांच के HSN कोड</a>
-        <a href="/hi/support.html">सपोर्ट सेंटर</a>
-        <a href="/hi/support.html#faq">FAQ</a>
-        <a href="mailto:kanch.help@gmail.com">kanch.help@gmail.com</a>
+      <div class="footer-col">
+        <h2>टूल और गाइड</h2>
+        <ul>
+          <li><a href="/hi/glass-cutting-software.html">कांच की कटिंग का सॉफ्टवेयर</a></li>
+          <li><a href="/hi/glass-area-calculator.html">कांच का sq ft कैलकुलेटर</a></li>
+          <li><a href="/hi/glass-shop-bill-format.html">कांच के बिल का फॉर्मेट</a></li>
+          <li><a href="/hi/glass-hsn-code-gst-rate.html">कांच के HSN कोड</a></li>
+        </ul>
       </div>
-      <div class="foot-col">
-        <h4>कानूनी</h4>
-        <a href="/hi/terms.html">शर्तें</a>
-        <a href="/hi/privacy.html">प्राइवेसी</a>
+      <div class="footer-col">
+        <h2>मदद</h2>
+        <ul>
+          <li><a href="/hi/support.html">सपोर्ट</a></li>
+          <li><a href="/hi/terms.html">शर्तें</a></li>
+          <li><a href="/hi/privacy.html">प्राइवेसी</a></li>
+          <li><a href="mailto:kanch.help@gmail.com">kanch.help@gmail.com</a></li>
+        </ul>
       </div>
     </div>
-    <div class="foot-base">
+    <div class="footer-bottom">
       <span>© 2026 Kanch · Glass Invoice Maker</span>
-      <span>कांच के कारोबार के लिए बना ✕ कांच काटें, कागज़ी काम घटाएं</span>
+      <span>✕ कांच के कारोबार के लिए बना</span>
     </div>
   </div>
 </footer>

@@ -24,39 +24,43 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kanch","item":"https://kanch.app/hi/"},{"@type":"ListItem","position":2,"name":"प्राइवेसी","item":"https://kanch.app/hi/privacy.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Tiro+Devanagari+Hindi&amp;display=swap">
 <link rel="stylesheet" href="/design-system/colors_and_type.css">
-<link rel="stylesheet" href="/kanch-shared.css">
-<link rel="stylesheet" href="/lang.css">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/kanch-shared.css?v=2">
+<link rel="stylesheet" href="/lang.css?v=2">
 <script src="/lang.js"></script>
 </head>
 <body>
 
-<nav class="nav">
+<nav class="nav" aria-label="मुख्य मेन्यू">
   <div class="wrap nav-inner">
     <a href="/hi/" class="brand">
       <span class="brand-mark"></span>
       <span translate="no">kanch</span>
     </a>
     <ul class="nav-links">
-      <li><a href="/hi/">होम</a></li>
-      <li><a href="/hi/terms.html">शर्तें</a></li>
-      <li><a href="/hi/support.html">सपोर्ट</a></li>
+      <li class="nav-home"><a href="/hi/">← होम</a></li>
+      <li><a href="/hi/glass-cutting-software.html">कांच की कटिंग</a></li>
+      <li><a href="/hi/glass-area-calculator.html">Sq ft कैलकुलेटर</a></li>
+      <li><a href="/hi/glass-shop-bill-format.html">बिल फॉर्मेट</a></li>
+      <li><a href="/hi/glass-hsn-code-gst-rate.html">HSN कोड</a></li>
     </ul>
     <div class="nav-end">
       <div class="lang" role="group" aria-label="भाषा"><a translate="no" href="/privacy.html" hreflang="en-IN" lang="en">EN</a><a translate="no" href="/hi/privacy.html" hreflang="hi-IN" lang="hi" aria-current="true">हिंदी</a></div>
-      <a href="/hi/" class="nav-back">← होम पर जाएं</a>
+      <a href="https://app.kanch.app" class="nav-cta">Kanch फ्री आज़माएं&nbsp;→</a>
     </div>
   </div>
 </nav>
 
-<header class="page-header">
+<header class="page-header tool-header">
   <div class="wrap">
-    <div class="eyebrow page-eyebrow"><span>§ कानूनी · डॉक्यूमेंट 02 / 02</span></div>
+    <div class="eyebrow page-eyebrow"><span>कानूनी · डॉक्यूमेंट 02 / 02</span></div>
     <div class="page-header-inner">
-      <h1>प्राइवेसी <em>पॉलिसी</em></h1>
+      <h1>प्राइवेसी पॉलिसी</h1>
       <div class="page-meta">पिछला अपडेट<br> <strong>14 मई 2026</strong><br> वर्ज़न 2.1</div>
     </div>
   </div>
@@ -64,7 +68,7 @@
 
 <main class="wrap doc">
   <aside class="toc">
-    <h3>इस पेज पर</h3>
+    <p class="toc-title">इस पेज पर</p>
     <ol>
       <li><a href="#introduction">शुरुआत</a></li>
       <li><a href="#collection">हम कौन सी जानकारी लेते हैं</a></li>
@@ -82,7 +86,7 @@
   </aside>
 
   <article class="article">
-    <div class="note"><span class="note-mono">ध्यान दें</span>यह हिंदी अनुवाद आपकी सुविधा के लिए है। अगर हिंदी और अंग्रेज़ी में कोई फर्क हो, तो <a href="/privacy.html" hreflang="en-IN">English पेज</a> ही मान्य होगा।</div>
+    <div class="note"><span class="note-mono">ध्यान दें</span>यह हिंदी अनुवाद आपकी सुविधा के लिए है। अगर हिंदी और अंग्रेज़ी में कोई फर्क हो, तो <a href="/privacy.html" hreflang="en-IN">अंग्रेज़ी पेज</a> ही मान्य होगा।</div>
 
 
     <section id="introduction">
@@ -95,10 +99,10 @@
 
     <section id="collection">
       <span class="sec-num">§02</span>
-      <h2>हम कौन सी <em>जानकारी लेते हैं</em></h2>
+      <h2>हम कौन सी जानकारी लेते हैं</h2>
 
       <h3>2.1 · जो जानकारी आप खुद देते हैं</h3>
-      <table class="data-table">
+      <div class="table-scroll"><table class="data-table">
         <thead>
           <tr>
             <th>कैसा डेटा</th>
@@ -128,7 +132,7 @@
             <td>इनवॉइस बनाना और संभालना</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h3>2.2 · जो जानकारी अपने आप आती है</h3>
       <ul>
@@ -147,7 +151,7 @@
 
     <section id="use">
       <span class="sec-num">§03</span>
-      <h2>हम इसका <em>इस्तेमाल कैसे करते हैं</em></h2>
+      <h2>हम इसका इस्तेमाल कैसे करते हैं</h2>
 
       <h3>3.1 · App के मुख्य काम</h3>
       <ul>
@@ -183,9 +187,9 @@
 
     <section id="sharing">
       <span class="sec-num">§04</span>
-      <h2>जानकारी <em>किसे देते हैं</em></h2>
+      <h2>जानकारी किसे देते हैं</h2>
 
-      <div class="note warn"><span class="note-mono">ज़रूरी बात</span> हम आपकी निजी जानकारी किसी बाहरी कंपनी या व्यक्ति (third party) को नहीं बेचते।</div>
+      <div class="note"><span class="note-mono">ज़रूरी बात</span> हम आपकी निजी जानकारी किसी बाहरी कंपनी या व्यक्ति (third party) को नहीं बेचते।</div>
 
       <h3>4.1 · सर्विस देने वाली कंपनियां</h3>
       <p>हम भरोसेमंद बाहरी कंपनियों को जानकारी देते हैं, जो इन कामों में हमारी मदद करती हैं:</p>
@@ -230,7 +234,7 @@
       </ul>
 
       <h3>5.3 · आप क्या करें</h3>
-      <div class="note"><span class="note-mono">सुरक्षा में हमारी मदद करें</span> मज़बूत पासवर्ड रखें, जो कहीं और इस्तेमाल न किया हो। App को अपडेट रखें। लॉगिन की जानकारी किसी को न दें। सुरक्षा में गड़बड़ी का शक हो, तो kanch.help@gmail.com पर बताएं।</div>
+      <div class="note"><span class="note-mono">सुरक्षा में हमारी मदद करें</span> मज़बूत पासवर्ड रखें, जो कहीं और इस्तेमाल न किया हो। App को अपडेट रखें। लॉगिन की जानकारी किसी को न दें। सुरक्षा में गड़बड़ी का शक हो, तो <a href="mailto:kanch.help@gmail.com">kanch.help@gmail.com</a> पर बताएं।</div>
     </section>
 
     <section id="retention">
@@ -256,12 +260,12 @@
 
     <section id="rights">
       <span class="sec-num">§07</span>
-      <h2>आपके <em>अधिकार</em></h2>
+      <h2>आपके अधिकार</h2>
 
       <h3>7.1 · डेटा देखना और साथ ले जाना</h3>
       <ul>
         <li>अपने अकाउंट का डेटा देखें और डाउनलोड करें।</li>
-        <li>अपने इनवॉइस और कंपनी की जानकारी एक्सपोर्ट करें।</li>
+        <li>अपने इनवॉइस और कंपनी की डिटेल एक्सपोर्ट करें।</li>
         <li>अपने निजी डेटा की कॉपी मांगें।</li>
       </ul>
 
@@ -269,7 +273,7 @@
       <ul>
         <li>App में अपनी प्रोफाइल की जानकारी अपडेट करें।</li>
         <li>गलत डेटा ठीक करें।</li>
-        <li>कंपनी की जानकारी और सेटिंग बदलें।</li>
+        <li>कंपनी की डिटेल और सेटिंग बदलें।</li>
       </ul>
 
       <h3>7.3 · डिलीट करना</h3>
@@ -284,7 +288,7 @@
 
     <section id="cookies">
       <span class="sec-num">§08</span>
-      <h2>कुकीज़ और <em>ट्रैकिंग</em></h2>
+      <h2>कुकीज़ और ट्रैकिंग</h2>
 
       <h3>8.1 · इस्तेमाल</h3>
       <p>हमारा App और वेब सेवाएं इन कामों के लिए कुकीज़ (cookies) और ऐसी ही दूसरी टेक्नोलॉजी इस्तेमाल कर सकती हैं:</p>
@@ -304,7 +308,7 @@
 
     <section id="children">
       <span class="sec-num">§09</span>
-      <h2>बच्चों की <em>प्राइवेसी</em></h2>
+      <h2>बच्चों की प्राइवेसी</h2>
       <p>Kanch कारोबार में इस्तेमाल के लिए बना है। यह 13 साल से कम उम्र के बच्चों के लिए नहीं है। हम 13 साल से कम उम्र के बच्चों की निजी जानकारी जानबूझकर नहीं लेते।</p>
       <div class="note warn"><span class="note-mono">अगर हमें ऐसा पता चले</span> हम बिना देर किए वह जानकारी डिलीट करेंगे, उससे जुड़ा अकाउंट बंद करेंगे और उस जानकारी का किसी भी काम में इस्तेमाल नहीं करेंगे।</div>
       <p>अगर आप माता-पिता या अभिभावक हैं और आपको लगता है कि आपके बच्चे ने हमें अपनी निजी जानकारी दी है, तो कृपया तुरंत <a href="mailto:kanch.help@gmail.com">kanch.help@gmail.com</a> पर हमसे संपर्क करें।</p>
@@ -312,7 +316,7 @@
 
     <section id="international">
       <span class="sec-num">§10</span>
-      <h2>दूसरे देशों में <em>डेटा</em></h2>
+      <h2>दूसरे देशों में डेटा</h2>
       <p>आप जिस देश में रहते हैं, आपकी जानकारी उससे बाहर के सर्वर पर भी रखी और प्रोसेस की जा सकती है। हम Firebase और Google Cloud इस्तेमाल करते हैं, जो दुनिया में अलग-अलग जगह डेटा रख सकते हैं।</p>
 
       <h3>10.1 · सुरक्षा के स्टैंडर्ड</h3>
@@ -328,7 +332,7 @@
 
     <section id="updates">
       <span class="sec-num">§11</span>
-      <h2>इस पॉलिसी में <em>बदलाव</em></h2>
+      <h2>इस पॉलिसी में बदलाव</h2>
       <p>हम समय-समय पर इस पॉलिसी को अपडेट कर सकते हैं, ताकि इसमें हमारे काम के तरीके, कानूनी ज़रूरतों या सेवा में सुधार से जुड़े बदलाव आ सकें।</p>
 
       <h3>11.1 · आपको कैसे बताएंगे</h3>
@@ -347,7 +351,7 @@
       <h2>संपर्क</h2>
       <div class="contact-block">
         <div class="eyebrow">प्राइवेसी से जुड़े सवाल</div>
-        <h3>kanch.help@gmail.com</h3>
+        <h3><a href="mailto:kanch.help@gmail.com?subject=Privacy%20Policy%20Inquiry">kanch.help@gmail.com</a></h3>
         <p>Email का subject यह लिखें: <span class="mono">Privacy Policy Inquiry</span>। प्राइवेसी से जुड़े सवालों का जवाब हम आम तौर पर 72 घंटे के अंदर देते हैं।</p>
         <p>प्राइवेसी की कोई गंभीर चिंता हो या डेटा सुरक्षा का सवाल हो, तो ऊपर दी गई संपर्क की जानकारी से सीधे हमारी डेटा सुरक्षा टीम से बात कर सकते हैं। या हमारे <a href="/hi/support.html">सपोर्ट सेंटर</a> पर जाएं।</p>
       </div>
@@ -367,38 +371,36 @@
         <p>कांच के कारोबार के लिए बिलिंग सॉफ्टवेयर। उन दुकानों के लिए, जहां बिल फ्रैक्शन में बनता है और किनारों पर पॉलिश होती है।</p>
       </div>
       <div class="footer-col">
-        <h5>प्रोडक्ट</h5>
+        <h2>प्रोडक्ट</h2>
         <ul>
           <li><a href="/hi/">कांच का बिलिंग सॉफ्टवेयर</a></li>
+          <li><a href="/hi/#features">फीचर</a></li>
+          <li><a href="/hi/#pricing">कीमत</a></li>
+          <li><a href="/hi/#download">Windows के लिए डाउनलोड करें</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>टूल और गाइड</h2>
+        <ul>
           <li><a href="/hi/glass-cutting-software.html">कांच की कटिंग का सॉफ्टवेयर</a></li>
           <li><a href="/hi/glass-area-calculator.html">कांच का sq ft कैलकुलेटर</a></li>
           <li><a href="/hi/glass-shop-bill-format.html">कांच के बिल का फॉर्मेट</a></li>
           <li><a href="/hi/glass-hsn-code-gst-rate.html">कांच के HSN कोड</a></li>
-          <li><a href="/hi/#features">फीचर</a></li>
-          <li><a href="/hi/#inside">App के अंदर</a></li>
-          <li><a href="/hi/#download">डाउनलोड</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h5>सपोर्ट</h5>
+        <h2>मदद</h2>
         <ul>
-          <li><a href="/hi/support.html">सपोर्ट सेंटर</a></li>
-          <li><a href="/hi/support.html#faq">FAQ</a></li>
-          <li><a href="mailto:kanch.help@gmail.com">kanch.help@gmail.com</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>कानूनी</h5>
-        <ul>
+          <li><a href="/hi/support.html">सपोर्ट</a></li>
           <li><a href="/hi/terms.html">शर्तें</a></li>
           <li><a href="/hi/privacy.html">प्राइवेसी</a></li>
+          <li><a href="mailto:kanch.help@gmail.com">kanch.help@gmail.com</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Kanch · Glass Invoice Maker</span>
       <span>✕ कांच के कारोबार के लिए बना</span>
-      <span>v 2.4 · build 240</span>
     </div>
   </div>
 </footer>

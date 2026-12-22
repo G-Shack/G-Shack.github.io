@@ -31,6 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"/>
 <link rel="stylesheet" href="design-system/colors_and_type.css"/>
+<link rel="stylesheet" href="/site.css">
 <style>
   .opt-shot{margin-top:40px;}
   *{box-sizing:border-box;margin:0;padding:0;}
@@ -40,28 +41,9 @@
   a{color:inherit;text-decoration:none;}
   ::selection{background:var(--glass-200);}
 
-  .wrap{max-width:1200px;margin:0 auto;padding:0 32px;}
   .mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;}
   .it{font-family:var(--font-display);font-style:italic;font-weight:400;}
-  .eyebrow{font-family:var(--font-sans);font-weight:600;font-size:var(--fs-xs);
-    letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--brand);
-    display:inline-flex;align-items:center;gap:8px;}
-  .eyebrow .mk{width:6px;height:6px;border-radius:var(--radius-full);background:var(--brand);
-    box-shadow:0 0 0 4px var(--glass-50);}
-  .eyebrow.muted{color:var(--fg-tertiary);}
-  .eyebrow.muted .mk{background:var(--ink-300);box-shadow:0 0 0 4px var(--ink-50);}
 
-  /* ---------- nav ---------- */
-  header.nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,0.82);
-    backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--border-subtle);}
-  .nav-in{display:flex;align-items:center;gap:28px;height:64px;}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:var(--fs-xl);
-    letter-spacing:-0.02em;color:var(--ink-900);}
-  .brand svg{width:26px;height:26px;display:block;}
-  .brand .dot{width:5px;height:5px;border-radius:50%;background:var(--brand);margin-left:-3px;align-self:flex-end;margin-bottom:7px;}
-  .nav-links{display:flex;gap:26px;margin-left:auto;}
-  .nav-links a{font-size:var(--fs-sm);color:var(--fg-secondary);font-weight:500;transition:color var(--dur-fast) var(--ease-out);}
-  .nav-links a:hover{color:var(--fg-primary);}
   .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans);font-weight:600;
     font-size:var(--fs-sm);border-radius:var(--radius-md);padding:10px 16px;cursor:pointer;border:1px solid transparent;
     transition:transform var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);}
@@ -71,20 +53,6 @@
   .btn-ghost{background:var(--bg-surface);color:var(--fg-primary);border-color:var(--border-default);}
   .btn-ghost:hover{border-color:var(--border-strong);background:var(--paper-50);}
   .btn-lg{padding:14px 22px;font-size:var(--fs-md);}
-  .nav .btn{margin-left:4px;}
-  .nav-cta{margin-left:0;}
-  .hamb{display:none;}
-
-  /* mobile slide-down menu */
-  .mobile-menu{display:none;flex-direction:column;background:var(--bg-surface);
-    border-bottom:1px solid var(--border-subtle);box-shadow:var(--shadow-md);padding:8px 20px 18px;}
-  .mobile-menu a{padding:13px 4px;font-size:var(--fs-lg);font-weight:500;color:var(--fg-primary);
-    border-bottom:1px solid var(--border-subtle);}
-  .mobile-menu a:last-child{border-bottom:0;}
-  .mobile-menu .mm-cta{margin-top:12px;background:var(--brand);color:var(--fg-on-brand);
-    text-align:center;font-weight:600;border-radius:var(--radius-md);padding:14px;border-bottom:0;}
-  header.nav.menu-open .mobile-menu{display:flex;}
-  header.nav.menu-open .hamb{color:var(--brand);}
   .hero{position:relative;padding:84px 0 64px;overflow:hidden;}
   .hero::before{content:"";position:absolute;inset:0;z-index:0;
     background:
@@ -197,7 +165,10 @@
   @media(max-width:1000px){.guides .feat-grid{grid-template-columns:1fr 1fr;}}
   @media(max-width:560px){.guides .feat-grid{grid-template-columns:1fr;}}
   .guides .feat h3{margin-top:14px;}
-  .guides .feat h3 a{color:var(--fg-link);text-decoration:underline;text-underline-offset:3px;}
+  .guides .feat{position:relative;}
+  .guides .feat h3 a:hover{color:var(--fg-link);}
+  .guides .feat .fno{color:var(--brand);}
+  .guides .feat h3 a::after{content:"";position:absolute;inset:0;} /* the whole card is the link */
   .feat h3{font-family:var(--font-sans);font-weight:600;font-size:var(--fs-xl);letter-spacing:-0.01em;color:var(--ink-900);}
   .feat p{font-size:var(--fs-sm);line-height:1.6;color:var(--fg-secondary);margin-top:8px;}
 
@@ -265,34 +236,12 @@
   .price .note{font-size:var(--fs-xs);color:var(--fg-tertiary);margin-top:12px;text-align:center;}
   .price.feat-plan .note{color:var(--glass-200);}
 
-  /* faq */
-  .faq{margin-top:40px;border-top:1px solid var(--border-subtle);max-width:860px;}
-  details{border-bottom:1px solid var(--border-subtle);}
-  details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:22px 4px;
-    font-size:var(--fs-lg);font-weight:600;color:var(--ink-900);}
-  details summary::-webkit-details-marker{display:none;}
-  details summary .qn{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--brand);font-weight:500;}
-  details summary .pm{margin-left:auto;color:var(--fg-tertiary);font-size:var(--fs-2xl);font-weight:400;transition:transform var(--dur-base) var(--ease-out);line-height:1;}
-  details[open] summary .pm{transform:rotate(45deg);}
-  details .ans{padding:0 4px 24px 44px;font-size:var(--fs-md);line-height:1.65;color:var(--fg-secondary);max-width:64ch;}
-
   /* final cta */
   .cta{position:relative;text-align:center;padding:96px 0;background:radial-gradient(70% 120% at 50% 0%, var(--glass-50), transparent 70%);}
   .cta h2{font-family:var(--font-sans);font-weight:600;font-size:clamp(34px,4.6vw,60px);line-height:1.05;letter-spacing:-0.03em;color:var(--ink-900);}
   .cta h2 .it{font-weight:400;}
   .cta p{font-size:var(--fs-lg);color:var(--fg-secondary);margin:18px auto 0;max-width:48ch;line-height:1.6;}
   .cta .hero-cta{justify-content:center;}
-
-  /* footer */
-  footer{background:var(--ink-900);color:var(--glass-50);padding:60px 0 36px;}
-  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;}
-  .foot-brand .brand{color:#fff;}
-  .foot-brand p{font-size:var(--fs-sm);color:var(--ink-300);line-height:1.6;margin-top:16px;max-width:34ch;}
-  .foot-col h4{font-size:var(--fs-2xs);text-transform:uppercase;letter-spacing:0.1em;color:var(--ink-400);font-weight:600;margin-bottom:14px;}
-  .foot-col a,.foot-col span{display:block;font-size:var(--fs-sm);color:var(--ink-200);margin-bottom:10px;transition:color var(--dur-fast) var(--ease-out);}
-  .foot-col a:hover{color:#fff;}
-  .foot-base{display:flex;justify-content:space-between;align-items:center;margin-top:48px;padding-top:24px;
-    border-top:1px solid var(--ink-700);font-family:var(--font-mono);font-size:var(--fs-2xs);color:var(--ink-400);flex-wrap:wrap;gap:12px;}
 
   /* ---------- responsive ---------- */
   @media (max-width:980px){
@@ -304,18 +253,8 @@
     .sys-row{grid-template-columns:48px 1fr;}
     .sys-row .demo{grid-column:1 / -1;}
     .price-wrap{grid-template-columns:minmax(0,1fr);}
-    .foot-grid{grid-template-columns:1fr 1fr;gap:30px;}
-  }
-  /* collapse the nav to a hamburger early enough that the links + buttons never overflow */
-  @media (max-width:1020px){
-    .nav-links{display:none;}
-    .nav .btn-ghost.nav-cta{display:none;}
-    .nav .lang{margin-left:auto;}
-    .nav-in{gap:14px;}
-    .hamb{display:inline-flex;background:none;border:0;color:var(--ink-800);cursor:pointer;margin-left:0;}
   }
   @media (max-width:640px){
-    .wrap{padding:0 20px;}
     .hero{padding:56px 0 48px;}
     .trust .sep{display:none;}
     .hero-stats{gap:20px 24px;flex-wrap:wrap;}
@@ -323,13 +262,16 @@
     .feat-grid{grid-template-columns:1fr;}
     .float-frac{right:-4px;top:-16px;}
     .float-due{left:-6px;}
-    .foot-grid{grid-template-columns:1fr;}
     section.band{padding:64px 0;}
     .pi-summary{grid-template-columns:1fr 1fr;}
     /* keep the hero invoice mock inside the screen: drop low-value columns + fit the rest */
     .grid-tbl{table-layout:fixed;}
     .grid-tbl .hide-sm{display:none;}
-    .grid-tbl th,.grid-tbl td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .grid-tbl th,.grid-tbl td{padding-left:7px;padding-right:7px;}
+    .grid-tbl th:first-child,.grid-tbl td:first-child{width:11%;padding-left:14px;}
+    .grid-tbl th:nth-child(2){width:33%;}
+    .grid-tbl th:nth-child(5){width:12%;}
+    .pi-summary .c.net{grid-column:1 / -1;}
   }
 
   /* ============================================================
@@ -346,7 +288,6 @@
   .btn-win .winmark{width:16px;height:16px;flex:0 0 auto;}
   .btn-win .sub{font-weight:500;font-size:var(--fs-2xs);color:var(--ink-300);letter-spacing:0.02em;margin-left:2px;}
   /* nav download = lighter, ghost+glyph so the teal primary stays loudest */
-  .btn-ghost .winmark{width:15px;height:15px;flex:0 0 auto;color:var(--ink-700);}
 
   /* ---- Trust / outcome strip under the hero ------------------ */
   .trust{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:30px;}
@@ -636,42 +577,41 @@
     .keypad .k.half::after,.kp-screen .field .care,.docstack .hint3d .pulse{animation:none;}
     .doc3d{transition:none;}
   }
+  /* spacing */
+  .winfeat{margin-top:48px;}
+  .winfeat .wbody .tag{padding:0;}
+  .meas .ml{gap:10px;}
+  .meas .ml .val{text-align:right;}
 </style>
 <link rel="stylesheet" href="cutting-plan-preview.css?v=2">
-<link rel="stylesheet" href="/lang.css">
+<link rel="stylesheet" href="/lang.css?v=2">
 <script src="/lang.js"></script>
 </head>
 <body>
 
 <!-- ============ NAV ============ -->
 <header class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Kanch home">
-      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <linearGradient id="nf" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#168A80"/><stop offset="100%" stop-color="#0D5853"/></linearGradient>
-        </defs>
-        <path d="M14 10 L54 6 L50 54 L10 58 Z" fill="url(#nf)"/>
-        <path d="M14 10 L54 6 L52.6 12 L13.4 16 Z" fill="#3CA197" opacity="0.55"/>
-        <g stroke="#FAF9F6" stroke-width="3.4" stroke-linecap="square" fill="none"><line x1="22" y1="18" x2="20" y2="50"/><line x1="42" y1="16" x2="21" y2="34"/><line x1="21" y1="34" x2="44" y2="50"/></g>
-      </svg>
-      kanch<span class="dot"></span>
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark"></span>
+      <span translate="no">kanch</span>
     </a>
-    <nav class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#drawing">Drawing</a>
-      <a href="glass-cutting-software.html">Optimizer</a>
-      <a href="#guides">Tools</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#drawing">Drawing</a></li>
+        <li><a href="/glass-cutting-software.html">Glass cutting</a></li>
+        <li><a href="#guides">Tools</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
     </nav>
-    <div class="lang" role="group" aria-label="Language"><a translate="no" href="/" hreflang="en-IN" lang="en" aria-current="true">EN</a><a translate="no" href="/hi/" hreflang="hi-IN" lang="hi">हिंदी</a></div>
-    <a class="btn btn-ghost nav-cta" href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download>
-      <svg class="winmark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.4 10.3 4.3v6.9H3V5.4Zm8.4-1.2L21 3v8.2h-9.6V4.2ZM3 12.8h7.3v6.9L3 18.6v-5.8Zm8.4 0H21V21l-9.6-1.4v-6.8Z"/></svg>
-      <span class="win-txt">Windows</span>
-    </a>
-    <a class="btn btn-primary" href="https://app.kanch.app">Open the app →</a>
-    <button class="hamb" id="hambBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="Language"><a translate="no" href="/" hreflang="en-IN" lang="en" aria-current="true">EN</a><a translate="no" href="/hi/" hreflang="hi-IN" lang="hi">हिंदी</a></div>
+      <a class="nav-win" href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download><svg class="winmark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.4 10.3 4.3v6.9H3V5.4Zm8.4-1.2L21 3v8.2h-9.6V4.2ZM3 12.8h7.3v6.9L3 18.6v-5.8Zm8.4 0H21V21l-9.6-1.4v-6.8Z"/></svg>Windows</a>
+      <a href="https://app.kanch.app" class="nav-cta">Try Kanch free →</a>
+      <button class="hamb" id="hambBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
   </div>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
     <a href="#system">The system</a>
@@ -685,7 +625,7 @@
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
     <a href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download>↓ Download for Windows</a>
-    <a class="mm-cta" href="https://app.kanch.app">Open the app →</a>
+    <a class="mm-cta" href="https://app.kanch.app">Try Kanch free →</a>
   </nav>
 </header>
 
@@ -762,7 +702,7 @@
 <section class="band alt" id="system">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow muted"><span class="mk"></span>§01 · The system</span>
+      <span class="eyebrow"><span class="mk"></span>The system</span>
       <h2>Built around how glass is <span class="it">actually quoted.</span></h2>
       <p>A general invoice app sees glass as a line item. Kanch sees it as a measurement. It does the same chargeable-size, polish and area math that you do on paper.</p>
     </div>
@@ -770,7 +710,7 @@
     <div class="sys">
       <div class="sys-row">
         <span class="sys-no">01.01</span>
-        <div><h3>Inches and mixed fractions.</h3><p>The number keypad has a ½ key. Type <span class="mono">36</span>, tap <span class="mono">½</span>, then pick the fraction. Kanch calculates the decimal size, the area and the total. You do not need a calculator. <span style="color:var(--brand);font-weight:600;">Try it →</span></p></div>
+        <div><h3>Inches and mixed fractions.</h3><p>The number keypad has a ½ key. Type <span class="mono">36</span>, tap <span class="mono">½</span>, then pick the fraction. Kanch calculates the decimal size, the area and the total. You do not need a calculator. <span class="tlink">Try it →</span></p></div>
         <div class="demo">
           <div class="kp" id="kp">
             <div translate="no" class="kp-screen">
@@ -788,7 +728,7 @@
 
       <div class="sys-row">
         <span class="sys-no">01.02</span>
-        <div><h3>Chargeable rules, the way you bill.</h3><p>Round each side up to a multiple, add a fixed value, or add a percentage. Select a rule, and Kanch applies it to the rows that you add. <a href="glass-area-calculator.html" style="color:var(--brand);font-weight:600;">Try the calculator →</a></p></div>
+        <div><h3>Chargeable rules, the way you bill.</h3><p>Round each side up to a multiple, add a fixed value, or add a percentage. Select a rule, and Kanch applies it to the rows that you add or change next. <a href="glass-area-calculator.html" class="tlink">Try the calculator →</a></p></div>
         <div class="demo">
           <div class="meas">
             <div class="ml"><span class="lab">Actual</span><span class="val">35 1/4 × 23 in</span></div>
@@ -820,7 +760,7 @@
 <section class="band" id="features">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow muted"><span class="mk"></span>§02 · Features</span>
+      <span class="eyebrow"><span class="mk"></span>Features</span>
       <h2>Features for the glass shop floor.</h2>
       <p>We designed Kanch with glass dealers and manufacturers. Each feature comes from the work of a glass shop.</p>
     </div>
@@ -887,7 +827,7 @@
 <section class="band alt" id="drawing">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow"><span class="mk"></span>§03 · Cutting-plan drawings</span>
+      <span class="eyebrow"><span class="mk"></span>Cutting-plan drawings</span>
       <h2>Draw the cut. <span class="it">Send it with the bill.</span></h2>
       <p>Kanch has a drawing editor for glass. Put your pieces on an A4 page in true proportion and label each edge. Kanch adds the drawing to the PI PDF, so the customer and the shop floor see the same sizes.</p>
     </div>
@@ -978,7 +918,7 @@
 <section class="band" id="inside">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow muted"><span class="mk"></span>§04 · Inside the app</span>
+      <span class="eyebrow"><span class="mk"></span>Inside the app</span>
       <h2>From first row to <span class="it">finished document.</span></h2>
       <p>Open a new PI, type the customer name and add a row. Kanch calculates the totals as you type. You can make a <b>proforma invoice</b>, a <b>delivery challan</b> and a <b>GST tax invoice</b> from the same data.</p>
     </div>
@@ -986,7 +926,7 @@
       <div class="steps">
         <div class="step"><span class="n">01</span><div class="b"><strong>PI / 26-27 / 002 · Darshan Steel</strong><span>Type the customer or project name. You can search for it later.</span></div></div>
         <div class="step"><span class="n">02</span><div class="b"><strong>8 items · 68.000 sqft · ₹10,200.00</strong><span>The totals change as you type.</span></div></div>
-        <div class="step"><span class="n">03</span><div class="b"><strong>Standard Rate selected</strong><span>Select the chargeable rule for the rows that you add.</span></div></div>
+        <div class="step"><span class="n">03</span><div class="b"><strong>Standard Rate selected</strong><span>Select the chargeable rule for the rows that you add or change next.</span></div></div>
         <div class="step"><span class="n">04</span><div class="b"><strong>Custom keypad, with ½</strong><span>Type mixed-fraction inches in the row.</span></div></div>
         <div class="step"><span class="n">05</span><div class="b"><strong>One click → PDF</strong><span>The PDF has your logo and bank details.</span></div></div>
       </div>
@@ -1094,7 +1034,7 @@
 <section class="band alt" id="download">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow muted"><span class="mk"></span>§05 · Available on</span>
+      <span class="eyebrow"><span class="mk"></span>Available on</span>
       <h2>Web for the floor. <span class="it">Windows</span> for the desk.</h2>
       <p>Use one account on all your devices. Kanch runs in the browser on a computer, a tablet or a phone. There is also a Windows app for the office.</p>
     </div>
@@ -1127,19 +1067,19 @@
         <div class="di"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
         <h3>Desktop web</h3>
         <p>Use the full 15-column grid, the side panels and the drawing editor.</p>
-        <a class="lk" href="https://app.kanch.app">app.kanch.app ↳</a>
+        <a class="lk" href="https://app.kanch.app">Open in the browser →</a>
       </div>
       <div class="dev">
         <div class="di"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="10" y1="18" x2="14" y2="18"/></svg></div>
         <h3>Tablet web</h3>
         <p>Scroll the grid and tap the fraction keypad on the shop floor.</p>
-        <a class="lk" href="https://app.kanch.app">open on tablet ↳</a>
+        <a class="lk" href="https://app.kanch.app">Open on a tablet →</a>
       </div>
       <div class="dev">
         <div class="di"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg></div>
         <h3>Mobile web</h3>
         <p>The keypad stays at the bottom of the screen. Use a tablet or a computer for the drawing editor.</p>
-        <a class="lk" href="https://app.kanch.app">browse on phone ↳</a>
+        <a class="lk" href="https://app.kanch.app">Open on a phone →</a>
       </div>
     </div>
   </div>
@@ -1149,12 +1089,12 @@
 <section class="band" id="pricing">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow muted"><span class="mk"></span>§06 · Pricing</span>
+      <span class="eyebrow"><span class="mk"></span>Pricing</span>
       <h2>Start free. Then about <span class="it">₹60 a day.</span></h2>
       <p>Sign in with Google and use Kanch free for 7 days. You do not need a card. After the trial, the plan costs <b style="color:var(--fg-primary);">₹1,833 a month</b> when you pay yearly, or ₹2,199 a month when you pay monthly.</p>
       <div class="bill-toggle reveal" id="billToggle" role="group" aria-label="Billing period">
         <button type="button" data-bill="monthly">Monthly</button>
-        <button type="button" data-bill="annual" class="on">Annual <span class="save">Save 17%</span></button>
+        <button type="button" data-bill="annual" class="on">Yearly <span class="save">Save 17%</span></button>
       </div>
     </div>
     <div class="price-wrap">
@@ -1182,7 +1122,7 @@
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Cutting-plan drawings on the PDF</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Real-time sync across devices</li>
         </ul>
-        <a class="btn btn-accent" id="planCta" href="https://app.kanch.app">Subscribe → annual</a>
+        <a class="btn btn-accent" id="planCta" href="https://app.kanch.app">Subscribe yearly →</a>
         <div class="note" id="planNote">Billed yearly · cancel anytime · switch whenever</div>
       </div>
     </div>
@@ -1193,7 +1133,7 @@
 <section class="band guides" id="guides">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow muted"><span class="mk"></span>Free tools and guides</span>
+      <span class="eyebrow"><span class="mk"></span>Free tools and guides</span>
       <h2>Tools for the glass trade.</h2>
       <p>You can use these pages without an account.</p>
     </div>
@@ -1209,14 +1149,14 @@
         <p>Calculate the actual area, chargeable size, polish running feet, weight and price of a glass piece.</p>
       </article>
       <article class="feat">
-        <span class="fno">Guide</span>
-        <h3><a href="glass-hsn-code-gst-rate.html">Glass HSN codes and GST rates</a></h3>
-        <p>Find the HSN code for float glass, toughened glass, laminated glass, mirrors and insulating units.</p>
-      </article>
-      <article class="feat">
         <span class="fno">Excel format</span>
         <h3><a href="glass-shop-bill-format.html">Glass shop bill format</a></h3>
         <p>Download a free Excel format for a glass quotation or bill, with sq ft and GST formulas.</p>
+      </article>
+      <article class="feat">
+        <span class="fno">Guide</span>
+        <h3><a href="glass-hsn-code-gst-rate.html">Glass HSN codes and GST rates</a></h3>
+        <p>Find the HSN code for float glass, toughened glass, laminated glass, mirrors and insulating units.</p>
       </article>
     </div>
   </div>
@@ -1226,18 +1166,18 @@
 <section class="band alt" id="faq">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow muted"><span class="mk"></span>§07 · Questions</span>
+      <span class="eyebrow"><span class="mk"></span>Questions</span>
       <h2>Questions from glass shops.</h2>
-      <p>If your question is not here, email <a href="mailto:kanch.help@gmail.com" style="color:var(--fg-link);font-weight:500;">kanch.help@gmail.com</a>. We read each message.</p>
+      <p>If your question is not here, email <a href="mailto:kanch.help@gmail.com" class="tlink">kanch.help@gmail.com</a>. We read each message.</p>
     </div>
     <div class="faq">
       <details open>
         <summary><span class="qn">Q.01</span>Can I use mm and inches in Kanch?<span class="pm">+</span></summary>
-        <div class="ans">You select mm or inches for each invoice. The chargeable rules, polish and rates then use that unit. Inches accept mixed fractions, for example <span class="mono">36 3/16</span>. Millimetres accept decimals.</div>
+        <div class="ans">You select mm or inches for each invoice. The chargeable rules, polish and rates then use that unit. Inches accept mixed fractions, for example <span class="mono">36 3/16</span>. Millimeters accept decimals.</div>
       </details>
       <details>
         <summary><span class="qn">Q.02</span>How do the chargeable size rules work?<span class="pm">+</span></summary>
-        <div class="ans">A rule changes the actual size into the size that you bill. A rule can round each side up to a multiple, add a fixed value, or add a percentage. The grid shows the actual size and the chargeable size together. Our <a href="glass-area-calculator.html" style="color:var(--fg-link);font-weight:500;">glass sq ft calculator</a> shows an example.</div>
+        <div class="ans">A rule changes the actual size into the size that you bill. A rule can round each side up to a multiple, add a fixed value, or add a percentage. The grid shows the actual size and the chargeable size together. Our <a href="glass-area-calculator.html" class="tlink">glass sq ft calculator</a> shows an example.</div>
       </details>
       <details>
         <summary><span class="qn">Q.03</span>Will my data sync across devices?<span class="pm">+</span></summary>
@@ -1261,11 +1201,11 @@
       </details>
       <details>
         <summary><span class="qn">Q.08</span>Is there a Windows desktop app?<span class="pm">+</span></summary>
-        <div class="ans">Yes. The Windows app has the same grid, fractions and PDFs as the web app. It installs new versions automatically. It needs an internet connection. <a href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download style="color:var(--fg-link);font-weight:500;">Download the .exe →</a></div>
+        <div class="ans">Yes. The Windows app has the same grid, fractions and PDFs as the web app. It installs new versions automatically. It needs an internet connection. <a href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download class="tlink">Download the .exe →</a></div>
       </details>
       <details>
         <summary><span class="qn">Q.09</span>Does Kanch have a glass cutting optimizer?<span class="pm">+</span></summary>
-        <div class="ans">Not yet. The optimizer is in development. Today, Kanch has cutting-plan drawings that you make by hand. Read <a href="glass-cutting-software.html" style="color:var(--fg-link);font-weight:500;">how the glass cutting optimizer works</a> and ask for early access.</div>
+        <div class="ans">Not yet. The optimizer is in development. Today, Kanch has cutting-plan drawings that you make by hand. Read <a href="glass-cutting-software.html" class="tlink">how the glass cutting optimizer works</a> and ask for early access.</div>
       </details>
     </div>
   </div>
@@ -1277,12 +1217,12 @@
     <h2>Make your next glass bill <span class="it">in Kanch.</span></h2>
     <p>Open Kanch in your browser and sign in with Google. The first 7 days are free.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary btn-lg" href="https://app.kanch.app">Open the web app →</a>
+      <a class="btn btn-primary btn-lg" href="https://app.kanch.app">Open Kanch on the web →</a>
       <a class="btn btn-win btn-lg" href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download>
         <svg class="winmark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.4 10.3 4.3v6.9H3V5.4Zm8.4-1.2L21 3v8.2h-9.6V4.2ZM3 12.8h7.3v6.9L3 18.6v-5.8Zm8.4 0H21V21l-9.6-1.4v-6.8Z"/></svg>
         Download for Windows
       </a>
-      <a class="btn btn-ghost btn-lg" href="support.html">Talk to us</a>
+      <a class="btn btn-ghost btn-lg" href="support.html">Contact support</a>
     </div>
   </div>
 </section>
@@ -1291,45 +1231,45 @@
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="#top">
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M14 10 L54 6 L50 54 L10 58 Z" fill="#168A80"/>
-            <g stroke="#FAF9F6" stroke-width="3.4" stroke-linecap="square" fill="none"><line x1="22" y1="18" x2="20" y2="50"/><line x1="42" y1="16" x2="21" y2="34"/><line x1="21" y1="34" x2="44" y2="50"/></g>
-          </svg>
-          kanch<span class="dot"></span>
+    <div class="footer-top">
+      <div class="footer-brand-block">
+        <a href="/" class="brand">
+          <span class="brand-mark"></span>
+          <span translate="no">kanch</span>
         </a>
         <p>Billing software for the glass trade. Made for shops that bill in fractions and polish edges.</p>
       </div>
-      <div class="foot-col">
-        <h4>Product</h4>
-        <a href="#system">The system</a>
-        <a href="#features">Features</a>
-        <a href="#drawing">Cutting-plan drawings</a>
-        <a href="#inside">Inside the app</a>
-        <a href="#pricing">Pricing</a>
-        <a href="glass-cutting-software.html">Glass cutting software</a>
-        <a href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download>Download for Windows</a>
+      <div class="footer-col">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/">Glass billing software</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/#download">Download for Windows</a></li>
+        </ul>
       </div>
-      <div class="foot-col">
-        <h4>Support</h4>
-        <a href="glass-area-calculator.html">Glass sq ft calculator</a>
-        <a href="glass-shop-bill-format.html">Glass bill format</a>
-        <a href="glass-hsn-code-gst-rate.html">Glass HSN codes</a>
-        <a href="support.html">Help center</a>
-        <a href="support.html#faq">FAQ</a>
-        <a href="mailto:kanch.help@gmail.com">kanch.help@gmail.com</a>
+      <div class="footer-col">
+        <h2>Tools and guides</h2>
+        <ul>
+          <li><a href="/glass-cutting-software.html">Glass cutting software</a></li>
+          <li><a href="/glass-area-calculator.html">Glass sq ft calculator</a></li>
+          <li><a href="/glass-shop-bill-format.html">Glass bill format</a></li>
+          <li><a href="/glass-hsn-code-gst-rate.html">Glass HSN codes</a></li>
+        </ul>
       </div>
-      <div class="foot-col">
-        <h4>Legal</h4>
-        <a href="terms.html">Terms</a>
-        <a href="privacy.html">Privacy</a>
+      <div class="footer-col">
+        <h2>Help</h2>
+        <ul>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/terms.html">Terms</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="mailto:kanch.help@gmail.com">kanch.help@gmail.com</a></li>
+        </ul>
       </div>
     </div>
-    <div class="foot-base">
+    <div class="footer-bottom">
       <span>© 2026 Kanch · Glass Invoice Maker</span>
-      <span>made for the glass trade ✕ cut glass. cut paperwork.</span>
+      <span>✕ made for the glass trade</span>
     </div>
   </div>
 </footer>
@@ -1425,7 +1365,7 @@
     var was = document.getElementById('planWas'), amt = document.getElementById('planAmt'),
         billed = document.getElementById('planBilled'), save = document.getElementById('planSave'),
         cta = document.getElementById('planCta'), note = document.getElementById('planNote');
-    var DATA = /*i18n*/{"annual": {"was": "₹2,199", "amt": "₹1,833", "billed": "billed <b>₹21,999</b>/year · about ₹60/day", "save": "Save 17% · billed yearly", "cta": "Subscribe → annual", "note": "Billed yearly · cancel anytime · switch whenever"}, "monthly": {"was": "₹2,999", "amt": "₹2,199", "billed": "billed <b>monthly</b> · about ₹73/day", "save": "", "cta": "Subscribe → monthly", "note": "Billed monthly · cancel anytime"}}/*end*/;
+    var DATA = /*i18n*/{"annual": {"was": "₹2,199", "amt": "₹1,833", "billed": "billed <b>₹21,999</b>/year · about ₹60/day", "save": "Save 17% · billed yearly", "cta": "Subscribe yearly →", "note": "Billed yearly · cancel anytime · switch whenever"}, "monthly": {"was": "₹2,999", "amt": "₹2,199", "billed": "billed <b>monthly</b> · about ₹73/day", "save": "", "cta": "Subscribe monthly →", "note": "Billed monthly · cancel anytime"}}/*end*/;
     function set(bill){
       var d = DATA[bill]; if(!d) return;
       was.textContent = d.was; amt.textContent = d.amt; billed.innerHTML = d.billed;

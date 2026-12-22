@@ -25,39 +25,43 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kanch", "item": "https://kanch.app/"}, {"@type": "ListItem", "position": 2, "name": "Privacy", "item": "https://kanch.app/privacy.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
-<link rel="stylesheet" href="design-system/colors_and_type.css">
-<link rel="stylesheet" href="kanch-shared.css">
-<link rel="stylesheet" href="/lang.css">
+<link rel="stylesheet" href="/design-system/colors_and_type.css">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/kanch-shared.css?v=2">
+<link rel="stylesheet" href="/lang.css?v=2">
 <script src="/lang.js"></script>
 </head>
 <body>
 
-<nav class="nav">
+<nav class="nav" aria-label="Main">
   <div class="wrap nav-inner">
     <a href="/" class="brand">
       <span class="brand-mark"></span>
       <span translate="no">kanch</span>
     </a>
     <ul class="nav-links">
-      <li><a href="/">Home</a></li>
-      <li><a href="terms.html">Terms</a></li>
-      <li><a href="support.html">Support</a></li>
+      <li class="nav-home"><a href="/">← Home</a></li>
+      <li><a href="/glass-cutting-software.html">Glass cutting</a></li>
+      <li><a href="/glass-area-calculator.html">Sq ft calculator</a></li>
+      <li><a href="/glass-shop-bill-format.html">Bill format</a></li>
+      <li><a href="/glass-hsn-code-gst-rate.html">HSN codes</a></li>
     </ul>
     <div class="nav-end">
       <div class="lang" role="group" aria-label="Language"><a translate="no" href="/privacy.html" hreflang="en-IN" lang="en" aria-current="true">EN</a><a translate="no" href="/hi/privacy.html" hreflang="hi-IN" lang="hi">हिंदी</a></div>
-      <a href="/" class="nav-back">← Back home</a>
+      <a href="https://app.kanch.app" class="nav-cta">Try Kanch free →</a>
     </div>
   </div>
 </nav>
 
-<header class="page-header">
+<header class="page-header tool-header">
   <div class="wrap">
-    <div class="eyebrow page-eyebrow"><span>§ Legal · document 02 of 02</span></div>
+    <div class="eyebrow page-eyebrow"><span>Legal · document 02 of 02</span></div>
     <div class="page-header-inner">
-      <h1>Privacy <em>Policy.</em></h1>
+      <h1>Privacy Policy</h1>
       <div class="page-meta">
         Last updated<br>
         <strong>14 May 2026</strong><br>
@@ -69,7 +73,7 @@
 
 <main class="wrap doc">
   <aside class="toc">
-    <h3>Contents</h3>
+    <p class="toc-title">On this page</p>
     <ol>
       <li><a href="#introduction">Introduction</a></li>
       <li><a href="#collection">What we collect</a></li>
@@ -90,7 +94,7 @@
 
     <section id="introduction">
       <span class="sec-num">§01</span>
-      <h2>Introduction.</h2>
+      <h2>Introduction</h2>
       <p>
         At Kanch ("we", "us", or "our") we are committed to protecting your privacy
         and securing your personal information. This policy explains what we collect,
@@ -109,10 +113,10 @@
 
     <section id="collection">
       <span class="sec-num">§02</span>
-      <h2>What we <em>collect.</em></h2>
+      <h2>What we collect</h2>
 
       <h3>2.1 · Information you provide directly</h3>
-      <table class="data-table">
+      <div class="table-scroll"><table class="data-table">
         <thead>
           <tr>
             <th>Data type</th>
@@ -142,7 +146,7 @@
             <td>Creating &amp; managing invoices</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h3>2.2 · Information collected automatically</h3>
       <ul>
@@ -155,19 +159,19 @@
       <h3>2.3 · Information from third parties</h3>
       <ul>
         <li><strong>Firebase:</strong> authentication, database, and analytics services.</li>
-        <li><strong>Cloud storage:</strong> file storage and synchronisation.</li>
+        <li><strong>Cloud storage:</strong> file storage and synchronization.</li>
       </ul>
     </section>
 
     <section id="use">
       <span class="sec-num">§03</span>
-      <h2>How we <em>use it.</em></h2>
+      <h2>How we use it</h2>
 
       <h3>3.1 · Core app functionality</h3>
       <ul>
         <li>Provide and maintain the invoice creation service.</li>
         <li>Store your invoices and company data.</li>
-        <li>Synchronise data across your devices.</li>
+        <li>Synchronize data across your devices.</li>
         <li>Generate PDF documents and reports.</li>
         <li>Perform calculations and measurements.</li>
       </ul>
@@ -184,12 +188,12 @@
         <li>Analyse usage patterns to improve features.</li>
         <li>Monitor app performance and fix bugs.</li>
         <li>Develop new features based on user needs.</li>
-        <li>Generate anonymised usage statistics.</li>
+        <li>Generate anonymized usage statistics.</li>
       </ul>
 
       <h3>3.4 · Security &amp; compliance</h3>
       <ul>
-        <li>Protect against fraud and unauthorised access.</li>
+        <li>Protect against fraud and unauthorized access.</li>
         <li>Ensure data security and integrity.</li>
         <li>Comply with legal obligations.</li>
       </ul>
@@ -197,9 +201,9 @@
 
     <section id="sharing">
       <span class="sec-num">§04</span>
-      <h2>Sharing &amp; <em>disclosure.</em></h2>
+      <h2>Sharing &amp; disclosure</h2>
 
-      <div class="note warn">
+      <div class="note">
         <span class="note-mono">important</span>
         We do not sell your personal information to third parties.
       </div>
@@ -232,7 +236,7 @@
 
     <section id="security">
       <span class="sec-num">§05</span>
-      <h2>Security.</h2>
+      <h2>Security</h2>
 
       <h3>5.1 · Technical safeguards</h3>
       <ul>
@@ -242,7 +246,7 @@
         <li><strong>Updates:</strong> continuous monitoring and patching.</li>
       </ul>
 
-      <h3>5.2 · Organisational safeguards</h3>
+      <h3>5.2 · Organizational safeguards</h3>
       <ul>
         <li>Employee training on data protection.</li>
         <li>Limited access to personal information on a need-to-know basis.</li>
@@ -254,13 +258,13 @@
       <div class="note">
         <span class="note-mono">help us protect you</span>
         Use strong, unique passwords. Keep your app updated. Do not share credentials.
-        Report suspected security issues to kanch.help@gmail.com.
+        Report suspected security issues to <a href="mailto:kanch.help@gmail.com">kanch.help@gmail.com</a>.
       </div>
     </section>
 
     <section id="retention">
       <span class="sec-num">§06</span>
-      <h2>Retention.</h2>
+      <h2>Retention</h2>
 
       <h3>6.1 · Active accounts</h3>
       <ul>
@@ -284,7 +288,7 @@
 
     <section id="rights">
       <span class="sec-num">§07</span>
-      <h2>Your <em>rights.</em></h2>
+      <h2>Your rights</h2>
 
       <h3>7.1 · Access &amp; portability</h3>
       <ul>
@@ -311,13 +315,13 @@
         <span class="note-mono">contact us</span>
         Use account management in the app, email
         <a href="mailto:kanch.help@gmail.com">kanch.help@gmail.com</a>, or submit a
-        request through our <a href="support.html">Support Center</a>.
+        request through our <a href="support.html">support center</a>.
       </div>
     </section>
 
     <section id="cookies">
       <span class="sec-num">§08</span>
-      <h2>Cookies &amp; <em>tracking.</em></h2>
+      <h2>Cookies &amp; tracking</h2>
 
       <h3>8.1 · Usage</h3>
       <p>Our app and web services may use cookies and similar technologies to:</p>
@@ -331,7 +335,7 @@
       <h3>8.2 · Analytics</h3>
       <p>
         We use Firebase Analytics to understand how users interact with Kanch.
-        Analytics data is anonymised and does not identify individual users.
+        Analytics data is anonymized and does not identify individual users.
       </p>
 
       <h3>8.3 · Managing cookies</h3>
@@ -343,7 +347,7 @@
 
     <section id="children">
       <span class="sec-num">§09</span>
-      <h2>Children's <em>privacy.</em></h2>
+      <h2>Children's privacy</h2>
       <p>
         Kanch is designed for business use and is not intended for children under 13.
         We do not knowingly collect personal information from children under 13.
@@ -362,7 +366,7 @@
 
     <section id="international">
       <span class="sec-num">§10</span>
-      <h2>International <em>transfers.</em></h2>
+      <h2>International transfers</h2>
       <p>
         Your information may be stored and processed on servers outside your country
         of residence. We use Firebase and Google Cloud, which may store data in
@@ -385,7 +389,7 @@
 
     <section id="updates">
       <span class="sec-num">§11</span>
-      <h2>Updates to this <em>policy.</em></h2>
+      <h2>Updates to this policy</h2>
       <p>
         We may update this policy from time to time to reflect changes in our
         practices, legal requirements, or service improvements.
@@ -407,10 +411,10 @@
 
     <section id="contact">
       <span class="sec-num">§12</span>
-      <h2>Contact.</h2>
+      <h2>Contact</h2>
       <div class="contact-block">
         <div class="eyebrow">Privacy inquiries</div>
-        <h3>kanch.help@gmail.com</h3>
+        <h3><a href="mailto:kanch.help@gmail.com?subject=Privacy%20Policy%20Inquiry">kanch.help@gmail.com</a></h3>
         <p>
           Subject line: <span class="mono">Privacy Policy Inquiry</span>. We typically
           respond to privacy inquiries within 72 hours.
@@ -418,7 +422,7 @@
         <p>
           For serious privacy concerns or data protection inquiries, you can reach
           our data protection team directly through the contact information above.
-          Or visit our <a href="support.html">Support Center</a>.
+          Or visit our <a href="support.html">support center</a>.
         </p>
       </div>
     </section>
@@ -437,38 +441,36 @@
         <p>Billing software for the glass trade. Made for shops that bill in fractions and polish edges.</p>
       </div>
       <div class="footer-col">
-        <h5>Product</h5>
+        <h2>Product</h2>
         <ul>
           <li><a href="/">Glass billing software</a></li>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/#download">Download for Windows</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Tools and guides</h2>
+        <ul>
           <li><a href="/glass-cutting-software.html">Glass cutting software</a></li>
           <li><a href="/glass-area-calculator.html">Glass sq ft calculator</a></li>
           <li><a href="/glass-shop-bill-format.html">Glass bill format</a></li>
           <li><a href="/glass-hsn-code-gst-rate.html">Glass HSN codes</a></li>
-          <li><a href="/#features">Features</a></li>
-          <li><a href="/#inside">Inside the app</a></li>
-          <li><a href="/#download">Downloads</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Support</h5>
+        <h2>Help</h2>
         <ul>
-          <li><a href="support.html">Help center</a></li>
-          <li><a href="support.html#faq">FAQ</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/terms.html">Terms</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
           <li><a href="mailto:kanch.help@gmail.com">kanch.help@gmail.com</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Legal</h5>
-        <ul>
-          <li><a href="terms.html">Terms</a></li>
-          <li><a href="privacy.html">Privacy</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Kanch · Glass Invoice Maker</span>
       <span>✕ made for the glass trade</span>
-      <span>v 2.4 · build 240</span>
     </div>
   </div>
 </footer>
