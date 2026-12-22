@@ -117,7 +117,7 @@ a:hover { color: var(--ink); }
 @media (max-width: 720px) { .nav-links { display: none; } }
 /* Tool and guide pages: the "Home" link stays visible when the other links hide. */
 .nav-home a { color: var(--ink-900); font-weight: 600; white-space: nowrap; }
-@media (max-width: 860px) {
+@media (max-width: 980px) {
   .nav-links.has-home { display: flex; }
   .nav-links.has-home li:not(.nav-home) { display: none; }
 }

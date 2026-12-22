@@ -1,0 +1,17 @@
+{
+  "name": "kanch-site-i18n",
+  "private": true,
+  "type": "module",
+  "description": "Makes the Hindi pages in /hi from the English pages",
+  "scripts": {
+    "extract": "node build.mjs --extract",
+    "build": "node build.mjs",
+    "check": "node build.mjs --check",
+    "draft": "node build.mjs --draft",
+    "lint": "node build.mjs --lint"
+  },
+  "dependencies": {
+    "cheerio": "1.2.0",
+    "i18next": "27.2.16"
+  }
+}

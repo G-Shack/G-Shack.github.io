@@ -6,6 +6,9 @@
 <title>Glass Billing Software for Indian Glass Shops | Kanch</title>
 <meta name="description" content="Kanch makes glass invoices in mm or mixed-fraction inches. It calculates chargeable size, polish, holes, cutouts and GST. Try it free for 7 days."/>
 <link rel="canonical" href="https://kanch.app/"/>
+<link rel="alternate" hreflang="en-IN" href="https://kanch.app/">
+<link rel="alternate" hreflang="hi-IN" href="https://kanch.app/hi/">
+<link rel="alternate" hreflang="x-default" href="https://kanch.app/">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png"/>
 <link rel="icon" type="image/svg+xml" href="/design-system/assets/logo-mark.svg"/>
 <link rel="apple-touch-icon" href="/assets/icon-180.png"/>
@@ -14,6 +17,7 @@
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Kanch"/>
 <meta property="og:locale" content="en_IN"/>
+<meta property="og:locale:alternate" content="hi_IN">
 <meta property="og:title" content="Glass Billing Software for Indian Glass Shops | Kanch"/>
 <meta property="og:description" content="Kanch makes glass invoices in mm or mixed-fraction inches. It calculates chargeable size, polish, holes, cutouts and GST. Try it free for 7 days."/>
 <meta property="og:url" content="https://kanch.app/"/>
@@ -299,19 +303,21 @@
     .avail{grid-template-columns:1fr;}
     .sys-row{grid-template-columns:48px 1fr;}
     .sys-row .demo{grid-column:1 / -1;}
-    .price-wrap{grid-template-columns:1fr;}
+    .price-wrap{grid-template-columns:minmax(0,1fr);}
     .foot-grid{grid-template-columns:1fr 1fr;gap:30px;}
   }
   /* collapse the nav to a hamburger early enough that the links + buttons never overflow */
-  @media (max-width:900px){
+  @media (max-width:1020px){
     .nav-links{display:none;}
     .nav .btn-ghost.nav-cta{display:none;}
-    .nav .btn-primary{margin-left:auto;}
-    .hamb{display:inline-flex;background:none;border:0;color:var(--ink-800);cursor:pointer;margin-left:10px;}
+    .nav .lang{margin-left:auto;}
+    .nav-in{gap:14px;}
+    .hamb{display:inline-flex;background:none;border:0;color:var(--ink-800);cursor:pointer;margin-left:0;}
   }
   @media (max-width:640px){
     .wrap{padding:0 20px;}
     .hero{padding:56px 0 48px;}
+    .trust .sep{display:none;}
     .hero-stats{gap:20px 24px;flex-wrap:wrap;}
     .hero-stats .s{min-width:64px;}
     .feat-grid{grid-template-columns:1fr;}
@@ -620,6 +626,11 @@
     .doc3d.d-pi{left:0;top:72px;}
     .a4{width:240px;}
   }
+  @media (max-width:400px){
+    .price{padding-left:22px;padding-right:22px;}
+    .price .pp{flex-wrap:wrap;}
+  }
+  @media (max-width:350px){.docstack{zoom:0.86;}}
   @media (prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none;transition:none;}
     .keypad .k.half::after,.kp-screen .field .care,.docstack .hint3d .pulse{animation:none;}
@@ -627,6 +638,8 @@
   }
 </style>
 <link rel="stylesheet" href="cutting-plan-preview.css?v=2">
+<link rel="stylesheet" href="/lang.css">
+<script src="/lang.js"></script>
 </head>
 <body>
 
@@ -652,6 +665,7 @@
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
+    <div class="lang" role="group" aria-label="Language"><a translate="no" href="/" hreflang="en-IN" lang="en" aria-current="true">EN</a><a translate="no" href="/hi/" hreflang="hi-IN" lang="hi">हिंदी</a></div>
     <a class="btn btn-ghost nav-cta" href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download>
       <svg class="winmark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.4 10.3 4.3v6.9H3V5.4Zm8.4-1.2L21 3v8.2h-9.6V4.2ZM3 12.8h7.3v6.9L3 18.6v-5.8Zm8.4 0H21V21l-9.6-1.4v-6.8Z"/></svg>
       <span class="win-txt">Windows</span>
@@ -707,15 +721,15 @@
     </div>
 
     <div class="hero-app">
-      <div class="float float-frac">
+      <div translate="no" class="float float-frac">
         <div class="lbl">Chargeable L</div>
         <div class="v">36 <small>5/16″</small></div>
       </div>
-      <div class="float float-due">
+      <div translate="no" class="float float-due">
         <div class="lbl">Amount due</div>
         <div class="v">₹10,200.00</div>
       </div>
-      <div class="mock">
+      <div translate="no" class="mock">
         <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">app.kanch.app/create-invoice</span></div>
         <div class="pi-head">
           <span class="pi-chip">PI / 26-27 / 002</span>
@@ -759,7 +773,7 @@
         <div><h3>Inches and mixed fractions.</h3><p>The number keypad has a ½ key. Type <span class="mono">36</span>, tap <span class="mono">½</span>, then pick the fraction. Kanch calculates the decimal size, the area and the total. You do not need a calculator. <span style="color:var(--brand);font-weight:600;">Try it →</span></p></div>
         <div class="demo">
           <div class="kp" id="kp">
-            <div class="kp-screen">
+            <div translate="no" class="kp-screen">
               <div class="lhs">
                 <span class="lbl">Actual L</span>
                 <div class="field" id="kpField"><span class="whole">36</span><span class="care"></span></div>
@@ -878,7 +892,7 @@
       <p>Kanch has a drawing editor for glass. Put your pieces on an A4 page in true proportion and label each edge. Kanch adds the drawing to the PI PDF, so the customer and the shop floor see the same sizes.</p>
     </div>
     <div class="draw-grid">
-      <div class="editor reveal" id="editorMock" aria-label="Cutting-plan editor preview">
+      <div translate="no" class="editor reveal" id="editorMock" aria-label="Cutting-plan editor preview">
         <div class="ed-bar">
           <span class="et"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg> Drawing <span class="pin">#26-27/002</span></span>
           <span class="done"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Done</span>
@@ -951,7 +965,7 @@
       <h2>More pieces from <span class="it">each sheet.</span></h2>
       <p>We are building a cutting optimizer into Kanch. It takes the pieces from your PIs and plans the cuts on the sheets that you have. It shows the yield, the profit and the offcuts to keep.</p>
     </div>
-    <div class="opt-shot"><div class="cplan kp-one"><figure class="cp-sheet"><div class="cp-sheet-canvas"><svg class="kp-svg" role="img" aria-label="Cutting layout of one sheet, 96 by 72 inches, with 8 glass pieces" viewBox="0 0 741.1 560"><rect x="8" y="8" width="725.1" height="544" fill="#FFFFFF" stroke="#CFD3D9" rx="2"></rect><rect x="725.4" y="8" width="7.7" height="362.6" fill="#F6F7F8" stroke="#AEB4BD" stroke-dasharray="1 3"></rect><rect x="279.9" y="8" width="453.3" height="116.9" fill="#FDF4EB" stroke="#E08A2E" stroke-dasharray="5 3"></rect><rect x="8" y="370.6" width="360.8" height="181.4" fill="#AEC7E8" stroke="#2A2E35" rx="1"></rect><rect x="368.8" y="370.6" width="360.8" height="181.4" fill="#AEC7E8" stroke="#2A2E35" rx="1"></rect><rect x="8" y="53.2" width="135.9" height="317.4" fill="#FFD8A8" stroke="#2A2E35" rx="1"></rect><rect x="143.9" y="53.2" width="135.9" height="317.4" fill="#FFD8A8" stroke="#2A2E35" rx="1"></rect><rect x="279.9" y="247.7" width="222.8" height="122.8" fill="#B7E4B0" stroke="#2A2E35" rx="1"></rect><rect x="279.9" y="124.9" width="222.8" height="122.8" fill="#B7E4B0" stroke="#2A2E35" rx="1"></rect><rect x="502.6" y="247.7" width="222.8" height="122.8" fill="#B7E4B0" stroke="#2A2E35" rx="1"></rect><rect x="502.6" y="124.9" width="222.8" height="122.8" fill="#B7E4B0" stroke="#2A2E35" rx="1"></rect><text class="m" x="188.4" y="380.1" text-anchor="middle" font-size="8" fill="#0B0E13">47 3/4</text><text class="m" x="12" y="463.8" text-anchor="start" font-size="8" fill="#0B0E13">24</text><text class="s" x="188.4" y="545.2" text-anchor="middle" font-size="8" fill="#0B0E13">Darshan Steel 101 #1</text><text class="m" x="549.2" y="380.1" text-anchor="middle" font-size="8" fill="#0B0E13">47 3/4</text><text class="m" x="372.8" y="463.8" text-anchor="start" font-size="8" fill="#0B0E13">24</text><text class="s" x="549.2" y="545.2" text-anchor="middle" font-size="8" fill="#0B0E13">Darshan Steel 101 #1</text><text class="m" x="76" y="62.8" text-anchor="middle" font-size="8" fill="#0B0E13">18</text><text class="m" x="12" y="214.4" text-anchor="start" font-size="8" fill="#0B0E13">42</text><text class="s" x="76" y="353.3" text-anchor="middle" font-size="8" fill="#0B0E13">Mehta Interiors 102 #2</text><text class="s" x="76" y="363.7" text-anchor="middle" font-size="8" fill="#0B0E13">(42×18)</text><text class="m" x="211.9" y="62.8" text-anchor="middle" font-size="8" fill="#0B0E13">18</text><text class="m" x="147.9" y="214.4" text-anchor="start" font-size="8" fill="#0B0E13">42</text><text class="s" x="211.9" y="353.3" text-anchor="middle" font-size="8" fill="#0B0E13">Mehta Interiors 102 #2</text><text class="s" x="211.9" y="363.7" text-anchor="middle" font-size="8" fill="#0B0E13">(42×18)</text><text class="m" x="391.2" y="257.3" text-anchor="middle" font-size="8" fill="#0B0E13">29 1/2</text><text class="m" x="283.9" y="311.7" text-anchor="start" font-size="8" fill="#0B0E13">16 1/4</text><text class="s" x="391.2" y="363.7" text-anchor="middle" font-size="8" fill="#0B0E13">Patel Aluminium 103 #2</text><text class="m" x="391.2" y="134.5" text-anchor="middle" font-size="8" fill="#0B0E13">29 1/2</text><text class="m" x="283.9" y="188.9" text-anchor="start" font-size="8" fill="#0B0E13">16 1/4</text><text class="s" x="391.2" y="240.9" text-anchor="middle" font-size="8" fill="#0B0E13">Patel Aluminium 103 #2</text><text class="m" x="614" y="257.3" text-anchor="middle" font-size="8" fill="#0B0E13">29 1/2</text><text class="m" x="506.6" y="311.7" text-anchor="start" font-size="8" fill="#0B0E13">16 1/4</text><text class="s" x="614" y="363.7" text-anchor="middle" font-size="8" fill="#0B0E13">Patel Aluminium 103 #2</text><text class="m" x="614" y="134.5" text-anchor="middle" font-size="8" fill="#0B0E13">29 1/2</text><text class="m" x="506.6" y="188.9" text-anchor="start" font-size="8" fill="#0B0E13">16 1/4</text><text class="s" x="614" y="240.9" text-anchor="middle" font-size="8" fill="#0B0E13">Patel Aluminium 103 #2</text><text class="s" transform="translate(729.3 247.7) rotate(-90)" y="2.3" text-anchor="middle" font-size="6.8" fill="#6B7280">1×48</text><text class="s" x="506.5" y="69" text-anchor="middle" font-size="8" fill="#9A5710">60×15 1/2</text></svg></div><div class="cp-sheet-info"><div class="cp-sheet-title">Sheet 2<span class="cp-sheet-yield">82.8% yield</span></div><div class="meta cp-sheet-meta">96 × 72 in · tolerance 0 mm · 8 pieces</div><table class="cp-glass-table"><colgroup><col style="width: 18%;"><col style="width: 18%;"><col style="width: 10%;"><col style="width: 30%;"><col style="width: 16%;"><col style="width: 8%;"></colgroup><thead><tr><th class="r">L1 (in)</th><th class="r">L2 (in)</th><th class="r">Qty</th><th>Customer</th><th>PI No</th><th class="r">Sr No</th></tr></thead><tbody><tr><td class="r mono">47 3/4</td><td class="r mono">24</td><td class="r mono">2</td><td>Darshan Steel</td><td>101</td><td class="r mono">1</td></tr><tr><td class="r mono">42</td><td class="r mono">18</td><td class="r mono">2</td><td>Mehta Interiors</td><td>102</td><td class="r mono">2</td></tr><tr><td class="r mono">29 1/2</td><td class="r mono">16 1/4</td><td class="r mono">4</td><td>Patel Aluminium</td><td>103</td><td class="r mono">2</td></tr><tr class="cp-glass-total"><td colspan="2"></td><td class="r mono">8</td><td colspan="3">Total</td></tr></tbody></table><div class="cp-off-cols"><div class="cp-off-group"><div class="cp-off-head">Kept offcuts (in)</div><div class="cp-off-row"><span class="mono">60 × 15 1/2</span><span class="mono meta">6.45 sqft</span></div></div><div class="cp-off-group"><div class="cp-off-head">Discarded (in)</div><div class="cp-off-row"><span class="mono">1/2 × 72</span><span class="mono meta">0.24 sqft</span></div><div class="cp-off-row"><span class="mono">1 × 48</span><span class="mono meta">0.34 sqft</span></div><div class="cp-off-row"><span class="mono">96 × 6</span><span class="mono meta">3.99 sqft</span></div></div></div></div></figure></div>
+    <div class="opt-shot"><div translate="no" class="cplan kp-one"><figure class="cp-sheet"><div class="cp-sheet-canvas"><svg class="kp-svg" role="img" aria-label="Cutting layout of one sheet, 96 by 72 inches, with 8 glass pieces" viewBox="0 0 741.1 560"><rect x="8" y="8" width="725.1" height="544" fill="#FFFFFF" stroke="#CFD3D9" rx="2"></rect><rect x="725.4" y="8" width="7.7" height="362.6" fill="#F6F7F8" stroke="#AEB4BD" stroke-dasharray="1 3"></rect><rect x="279.9" y="8" width="453.3" height="116.9" fill="#FDF4EB" stroke="#E08A2E" stroke-dasharray="5 3"></rect><rect x="8" y="370.6" width="360.8" height="181.4" fill="#AEC7E8" stroke="#2A2E35" rx="1"></rect><rect x="368.8" y="370.6" width="360.8" height="181.4" fill="#AEC7E8" stroke="#2A2E35" rx="1"></rect><rect x="8" y="53.2" width="135.9" height="317.4" fill="#FFD8A8" stroke="#2A2E35" rx="1"></rect><rect x="143.9" y="53.2" width="135.9" height="317.4" fill="#FFD8A8" stroke="#2A2E35" rx="1"></rect><rect x="279.9" y="247.7" width="222.8" height="122.8" fill="#B7E4B0" stroke="#2A2E35" rx="1"></rect><rect x="279.9" y="124.9" width="222.8" height="122.8" fill="#B7E4B0" stroke="#2A2E35" rx="1"></rect><rect x="502.6" y="247.7" width="222.8" height="122.8" fill="#B7E4B0" stroke="#2A2E35" rx="1"></rect><rect x="502.6" y="124.9" width="222.8" height="122.8" fill="#B7E4B0" stroke="#2A2E35" rx="1"></rect><text class="m" x="188.4" y="380.1" text-anchor="middle" font-size="8" fill="#0B0E13">47 3/4</text><text class="m" x="12" y="463.8" text-anchor="start" font-size="8" fill="#0B0E13">24</text><text class="s" x="188.4" y="545.2" text-anchor="middle" font-size="8" fill="#0B0E13">Darshan Steel 101 #1</text><text class="m" x="549.2" y="380.1" text-anchor="middle" font-size="8" fill="#0B0E13">47 3/4</text><text class="m" x="372.8" y="463.8" text-anchor="start" font-size="8" fill="#0B0E13">24</text><text class="s" x="549.2" y="545.2" text-anchor="middle" font-size="8" fill="#0B0E13">Darshan Steel 101 #1</text><text class="m" x="76" y="62.8" text-anchor="middle" font-size="8" fill="#0B0E13">18</text><text class="m" x="12" y="214.4" text-anchor="start" font-size="8" fill="#0B0E13">42</text><text class="s" x="76" y="353.3" text-anchor="middle" font-size="8" fill="#0B0E13">Mehta Interiors 102 #2</text><text class="s" x="76" y="363.7" text-anchor="middle" font-size="8" fill="#0B0E13">(42×18)</text><text class="m" x="211.9" y="62.8" text-anchor="middle" font-size="8" fill="#0B0E13">18</text><text class="m" x="147.9" y="214.4" text-anchor="start" font-size="8" fill="#0B0E13">42</text><text class="s" x="211.9" y="353.3" text-anchor="middle" font-size="8" fill="#0B0E13">Mehta Interiors 102 #2</text><text class="s" x="211.9" y="363.7" text-anchor="middle" font-size="8" fill="#0B0E13">(42×18)</text><text class="m" x="391.2" y="257.3" text-anchor="middle" font-size="8" fill="#0B0E13">29 1/2</text><text class="m" x="283.9" y="311.7" text-anchor="start" font-size="8" fill="#0B0E13">16 1/4</text><text class="s" x="391.2" y="363.7" text-anchor="middle" font-size="8" fill="#0B0E13">Patel Aluminium 103 #2</text><text class="m" x="391.2" y="134.5" text-anchor="middle" font-size="8" fill="#0B0E13">29 1/2</text><text class="m" x="283.9" y="188.9" text-anchor="start" font-size="8" fill="#0B0E13">16 1/4</text><text class="s" x="391.2" y="240.9" text-anchor="middle" font-size="8" fill="#0B0E13">Patel Aluminium 103 #2</text><text class="m" x="614" y="257.3" text-anchor="middle" font-size="8" fill="#0B0E13">29 1/2</text><text class="m" x="506.6" y="311.7" text-anchor="start" font-size="8" fill="#0B0E13">16 1/4</text><text class="s" x="614" y="363.7" text-anchor="middle" font-size="8" fill="#0B0E13">Patel Aluminium 103 #2</text><text class="m" x="614" y="134.5" text-anchor="middle" font-size="8" fill="#0B0E13">29 1/2</text><text class="m" x="506.6" y="188.9" text-anchor="start" font-size="8" fill="#0B0E13">16 1/4</text><text class="s" x="614" y="240.9" text-anchor="middle" font-size="8" fill="#0B0E13">Patel Aluminium 103 #2</text><text class="s" transform="translate(729.3 247.7) rotate(-90)" y="2.3" text-anchor="middle" font-size="6.8" fill="#6B7280">1×48</text><text class="s" x="506.5" y="69" text-anchor="middle" font-size="8" fill="#9A5710">60×15 1/2</text></svg></div><div class="cp-sheet-info"><div class="cp-sheet-title">Sheet 2<span class="cp-sheet-yield">82.8% yield</span></div><div class="meta cp-sheet-meta">96 × 72 in · tolerance 0 mm · 8 pieces</div><table class="cp-glass-table"><colgroup><col style="width: 18%;"><col style="width: 18%;"><col style="width: 10%;"><col style="width: 30%;"><col style="width: 16%;"><col style="width: 8%;"></colgroup><thead><tr><th class="r">L1 (in)</th><th class="r">L2 (in)</th><th class="r">Qty</th><th>Customer</th><th>PI No</th><th class="r">Sr No</th></tr></thead><tbody><tr><td class="r mono">47 3/4</td><td class="r mono">24</td><td class="r mono">2</td><td>Darshan Steel</td><td>101</td><td class="r mono">1</td></tr><tr><td class="r mono">42</td><td class="r mono">18</td><td class="r mono">2</td><td>Mehta Interiors</td><td>102</td><td class="r mono">2</td></tr><tr><td class="r mono">29 1/2</td><td class="r mono">16 1/4</td><td class="r mono">4</td><td>Patel Aluminium</td><td>103</td><td class="r mono">2</td></tr><tr class="cp-glass-total"><td colspan="2"></td><td class="r mono">8</td><td colspan="3">Total</td></tr></tbody></table><div class="cp-off-cols"><div class="cp-off-group"><div class="cp-off-head">Kept offcuts (in)</div><div class="cp-off-row"><span class="mono">60 × 15 1/2</span><span class="mono meta">6.45 sqft</span></div></div><div class="cp-off-group"><div class="cp-off-head">Discarded (in)</div><div class="cp-off-row"><span class="mono">1/2 × 72</span><span class="mono meta">0.24 sqft</span></div><div class="cp-off-row"><span class="mono">1 × 48</span><span class="mono meta">0.34 sqft</span></div><div class="cp-off-row"><span class="mono">96 × 6</span><span class="mono meta">3.99 sqft</span></div></div></div></div></figure></div>
       <p class="kp-note">One sheet from the Cutting Plan screen, with sample customers. The optimizer made this layout. The orange part is the offcut to keep.</p>
     </div>
     <div class="hero-cta" style="margin-top:26px;">
@@ -981,7 +995,7 @@
 
         <!-- GST Tax Invoice (back) -->
         <div class="doc3d d-gst" data-doc="gst" tabindex="0" aria-label="GST Tax Invoice preview">
-          <div class="sheet">
+          <div class="sheet" translate="no">
             <div class="stamp">Original</div>
             <div class="dh">
               <div class="co-block"><span class="logo">S</span><div class="co"><div class="nm">Sharma Glass Works</div><div class="ad">Plot 14, GIDC Estate, Surat 395004</div><div class="gstin">GSTIN 24ABCDE1234F1Z5</div></div></div>
@@ -1012,7 +1026,7 @@
 
         <!-- Delivery Challan (middle) -->
         <div class="doc3d d-chal" data-doc="chal" tabindex="0" aria-label="Delivery Challan preview">
-          <div class="sheet">
+          <div class="sheet" translate="no">
             <div class="stamp">Delivery</div>
             <div class="dh">
               <div class="co-block"><span class="logo">S</span><div class="co"><div class="nm">Sharma Glass Works</div><div class="ad">Plot 14, GIDC Estate, Surat 395004</div><div class="gstin">GSTIN 24ABCDE1234F1Z5</div></div></div>
@@ -1037,7 +1051,7 @@
 
         <!-- Proforma Invoice (front) -->
         <div class="doc3d d-pi" data-doc="pi" tabindex="0" aria-label="Proforma Invoice preview">
-          <div class="sheet">
+          <div class="sheet" translate="no">
             <div class="stamp">Proforma</div>
             <div class="dh">
               <div class="co-block"><span class="logo">S</span><div class="co"><div class="nm">Sharma Glass Works</div><div class="ad">Plot 14, GIDC Estate, Surat 395004</div><div class="gstin">GSTIN 24ABCDE1234F1Z5</div></div></div>
@@ -1326,11 +1340,12 @@
     var hdr = document.querySelector('header.nav');
     var btn = document.getElementById('hambBtn');
     var menu = document.getElementById('mobileMenu');
+    var T = /*i18n*/{"open":"Open menu","close":"Close menu"}/*end*/;
     if(!hdr || !btn || !menu) return;
     function setOpen(open){
       hdr.classList.toggle('menu-open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      btn.setAttribute('aria-label', open ? T.close : T.open);
     }
     btn.addEventListener('click', function(){ setOpen(!hdr.classList.contains('menu-open')); });
     menu.addEventListener('click', function(e){ if(e.target.tagName === 'A') setOpen(false); });
@@ -1346,6 +1361,7 @@
     var field = document.getElementById('kpField');
     var conv  = document.getElementById('kpConv');
     var NUMERIC  = [['1','2','3','/'],['4','5','6','space'],['7','8','9','⌫'],['½','0','.','Done']];
+    var T = /*i18n*/{"tip":"tap ½ for fractions","size":"actual L"}/*end*/;
     var FRACTION = [['1/16','1/8','3/16','1/4'],['5/16','3/8','7/16','1/2'],['9/16','5/8','11/16','3/4'],['½','13/16','7/8','15/16']];
     var mode = 'numeric', text = '36';
 
@@ -1364,7 +1380,7 @@
         var b = document.createElement('button');
         b.type = 'button'; b.className = keyClass(k); b.setAttribute('data-k', k);
         b.innerHTML = '<span class="glyph">' + (k === 'space' ? '␣' : k) + '</span>' +
-          (k === '½' ? '<span class="hint">tap ½ for fractions</span>' : '');
+          (k === '½' ? '<span class="hint">' + T.tip + '</span>' : '');
         grid.appendChild(b);
       }); });
       kp.classList.toggle('fracmode', mode === 'fraction');
@@ -1382,7 +1398,7 @@
       field.innerHTML = body + '<span class="care"></span>';
       var dec = toDecimal(text);
       var disp = (dec % 1 === 0) ? dec.toFixed(3) : dec.toFixed(4);
-      conv.innerHTML = '<b>' + (text || '0') + '″</b> <span class="arr">→</span> actual L <b>' + disp + ' in</b>';
+      conv.innerHTML = '<b>' + (text || '0') + '″</b> <span class="arr">→</span> ' + T.size + ' <b>' + disp + ' in</b>';
     }
     function press(k){
       if(k === 'Done'){ kp.classList.add('done-flash'); setTimeout(function(){ kp.classList.remove('done-flash'); }, 450); return; }
@@ -1409,14 +1425,11 @@
     var was = document.getElementById('planWas'), amt = document.getElementById('planAmt'),
         billed = document.getElementById('planBilled'), save = document.getElementById('planSave'),
         cta = document.getElementById('planCta'), note = document.getElementById('planNote');
-    var DATA = {
-      annual:  { was:'₹2,199', amt:'₹1,833', billed:'billed <b>₹21,999</b>/year · about ₹60/day', save:'Save 17% · billed yearly', show:true,  cta:'Subscribe → annual',  note:'Billed yearly · cancel anytime · switch whenever' },
-      monthly: { was:'₹2,999', amt:'₹2,199', billed:'billed <b>monthly</b> · about ₹73/day',       save:'',                       show:false, cta:'Subscribe → monthly', note:'Billed monthly · cancel anytime' }
-    };
+    var DATA = /*i18n*/{"annual": {"was": "₹2,199", "amt": "₹1,833", "billed": "billed <b>₹21,999</b>/year · about ₹60/day", "save": "Save 17% · billed yearly", "cta": "Subscribe → annual", "note": "Billed yearly · cancel anytime · switch whenever"}, "monthly": {"was": "₹2,999", "amt": "₹2,199", "billed": "billed <b>monthly</b> · about ₹73/day", "save": "", "cta": "Subscribe → monthly", "note": "Billed monthly · cancel anytime"}}/*end*/;
     function set(bill){
       var d = DATA[bill]; if(!d) return;
       was.textContent = d.was; amt.textContent = d.amt; billed.innerHTML = d.billed;
-      save.textContent = d.save; save.style.display = d.show ? '' : 'none';
+      save.textContent = d.save; save.style.display = d.save ? '' : 'none';
       cta.textContent = d.cta; note.textContent = d.note;
       t.querySelectorAll('[data-bill]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-bill') === bill); });
     }

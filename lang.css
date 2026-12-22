@@ -1,0 +1,44 @@
+/* ---- Language switch (all pages) ---- */
+.lang { display: inline-flex; flex: none; padding: 2px; border: 1px solid var(--border-default); border-radius: var(--radius-full); background: var(--bg-surface); }
+.lang a { display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: var(--radius-full); font-family: var(--font-sans); font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: 0; color: var(--fg-secondary); text-decoration: none; white-space: nowrap; }
+.lang a:hover { color: var(--brand); }
+.lang a[aria-current] { background: var(--ink-900); color: #fff; }
+.lang a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.nav-end { display: flex; align-items: center; gap: 14px; }
+
+/* ---- Hindi text ----
+   Devanagari letters join at the top line, so letter spacing must be 0.
+   The vowel marks need more line height than Latin letters. */
+html[lang="hi-IN"] {
+  --font-sans: 'Geist', 'Noto Sans Devanagari', system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: 'Geist Mono', 'Noto Sans Devanagari', ui-monospace, Menlo, Consolas, monospace;
+  --font-display: 'Tiro Devanagari Hindi', 'Instrument Serif', Georgia, serif;
+}
+html[lang="hi-IN"] body :not([translate="no"], [translate="no"] *) { letter-spacing: 0 !important; }
+html[lang="hi-IN"] :is(h1, h2) { line-height: 1.28 !important; }
+html[lang="hi-IN"] :is(h3, h4, summary, .faq-q-text) { line-height: 1.4 !important; }
+html[lang="hi-IN"] :is(.it, em):not([translate="no"] *) { font-style: normal; }
+html[lang="hi-IN"] :is(.eyebrow, .btn, .nav-links a, .nav-back, .cta-btn, .dl-btn, .tag, .form-submit, button):not([translate="no"] *) { line-height: 1.5; }
+
+/* The spaces of the mono font are too wide between Hindi words. */
+html[lang="hi-IN"] :is(.eyebrow, .page-meta, .toc-title, .help-card-cta, .help-card-tag, .tag, .fno, .note-mono, .vh, .meta, .tool select, .was, .billed, .k):not([translate="no"] *) { font-family: var(--font-sans); }
+html[lang="hi-IN"] :is(p, li, h1, h2, h3, .ans, .dt span):not([translate="no"] *) { text-wrap: pretty; }
+html[lang="hi-IN"] .tool-grid { align-items: end; }
+
+/* ---- Menu bar on small screens ---- */
+.nav .btn { white-space: nowrap; }
+@media (max-width: 480px) {
+  .lang a { height: 26px; padding: 0 8px; font-size: 12px; }
+  .nav-end { gap: 8px; }
+  .nav .nav-in { gap: 8px; }
+  .nav .btn-primary { margin-left: 0; padding: 7px 10px; font-size: 12.5px; }
+}
+@media (max-width: 430px) {
+  .nav-back { padding: 7px 10px; font-size: 12px; }
+  .nav-inner:has(.has-home) { gap: 8px; }
+  .nav-inner:has(.has-home) .brand > span:not(.brand-mark) { display: none; }
+}
+@media (max-width: 350px) {
+  .nav-inner:has(.has-home) .nav-back { display: none; }
+}
+@media (max-width: 374px) { .nav .nav-in > .btn-primary { display: none; } }

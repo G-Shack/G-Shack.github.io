@@ -16,8 +16,24 @@ The web app is at https://app.kanch.app.
 - `robots.txt`, `sitemap.xml`, `404.html`: files for search engines.
 - `<32 hex characters>.txt`: IndexNow key (Bing). The file must stay public.
 
+## Hindi pages
+The English pages in the root folder are the source. `i18n/` makes the Hindi pages in `hi/` with
+[i18next](https://www.i18next.com/). Do not edit the files in `hi/`: the build writes them again.
+
+When you change an English page:
+
+1. Run `cd i18n && npm install` (only the first time).
+2. Run `npm run extract`. This adds the new English text to `i18n/locales/hi/`, with an empty value.
+3. Write the Hindi text in the empty values. Follow `i18n/GLOSSARY.md`: it lists the words that stay in English.
+4. Run `npm run build`. The build stops if a translation is missing, or if its numbers or tags are different.
+5. Commit the English page, the locale files and `hi/` together.
+
+- An element with `translate="no"` stays in English. Use it for app screens and sample bills, because the app is in English.
+- A script can have translatable text in `/*i18n*/{ JSON }/*end*/`.
+- `lang.js` and `lang.css`: the language switch and the styles for Hindi text.
+
 ## Rules
-- When you add a page, add it to `sitemap.xml` and link to it from a page.
+- When you add a page, add the English and Hindi URLs to `sitemap.xml` and link to it from a page. Copy the language switch and the `hreflang` tags from another page.
 - Give each page a unique title, description and `kanch.app` canonical URL.
 - Do not claim a feature that the live app does not have.
 - When you check the GST rates again, change the date on the HSN page.
