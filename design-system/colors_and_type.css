@@ -5,7 +5,7 @@
    ============================================================ */
 
 /* ---- Fonts (Google Fonts) ----------------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap');
+/* Each page loads the fonts with <link> tags. An @import here delays the first paint. */
 
 :root {
   /* ============================================================

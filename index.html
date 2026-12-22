@@ -1,25 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Kanch — Invoicing built for glass</title>
-<meta name="description" content="Kanch is the precise invoicing tool built for India's glass trade. Mixed-fraction inches, chargeable rules, polish, holes, cutouts, GST and PI numbering — calculated the way your shop actually quotes."/>
-<link rel="icon" type="image/svg+xml" href="design-system/assets/logo-mark.svg"/>
-<link rel="manifest" href="site.webmanifest"/>
+<title>Glass Billing Software for Indian Glass Shops | Kanch</title>
+<meta name="description" content="Kanch makes glass invoices in mm or mixed-fraction inches. It calculates chargeable size, polish, holes, cutouts and GST. Try it free for 7 days."/>
+<link rel="canonical" href="https://kanch.app/"/>
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png"/>
+<link rel="icon" type="image/svg+xml" href="/design-system/assets/logo-mark.svg"/>
+<link rel="apple-touch-icon" href="/assets/icon-180.png"/>
+<link rel="manifest" href="/site.webmanifest"/>
 <meta name="theme-color" content="#0D5853"/>
-<link rel="canonical" href="https://www.kanch.app/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Kanch"/>
-<meta property="og:title" content="Kanch — Invoicing built for glass"/>
-<meta property="og:description" content="The precise invoicing tool built for India's glass trade — mixed-fraction inches, chargeable rules, polish, holes, cutouts, GST and PI numbering."/>
-<meta property="og:url" content="https://www.kanch.app/"/>
-<meta property="og:image" content="https://www.kanch.app/design-system/assets/logo-mark.svg"/>
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Kanch — Invoicing built for glass"/>
-<meta name="twitter:description" content="The precise invoicing tool built for India's glass trade."/>
+<meta property="og:locale" content="en_IN"/>
+<meta property="og:title" content="Glass Billing Software for Indian Glass Shops | Kanch"/>
+<meta property="og:description" content="Kanch makes glass invoices in mm or mixed-fraction inches. It calculates chargeable size, polish, holes, cutouts and GST. Try it free for 7 days."/>
+<meta property="og:url" content="https://kanch.app/"/>
+<meta property="og:image" content="https://kanch.app/assets/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Kanch, billing software built for glass"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://kanch.app/#website", "url": "https://kanch.app/", "name": "Kanch", "alternateName": ["Kanch App", "Kanch Glass Invoice Maker", "kanch.app"], "inLanguage": "en-IN", "publisher": {"@id": "https://kanch.app/#organization"}}, {"@type": "Organization", "@id": "https://kanch.app/#organization", "name": "Kanch", "url": "https://kanch.app/", "logo": "https://kanch.app/assets/icon-512.png", "email": "kanch.help@gmail.com", "description": "Kanch makes billing software for the glass trade in India."}, {"@type": "SoftwareApplication", "@id": "https://kanch.app/#software", "name": "Kanch", "url": "https://kanch.app/", "image": "https://kanch.app/assets/og-image.png", "description": "Kanch makes glass invoices in mm or mixed-fraction inches. It calculates chargeable size, polish, holes, cutouts and GST. Try it free for 7 days.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Windows", "publisher": {"@id": "https://kanch.app/#organization"}, "featureList": ["Mixed-fraction inches and mm", "Chargeable size rules", "Polish in running feet", "Hole and cutout charges", "Proforma invoice, delivery challan and GST tax invoice", "Cutting-plan drawings on the PDF"], "offers": [{"@type": "Offer", "name": "Company plan, monthly", "price": "2199", "priceCurrency": "INR", "url": "https://kanch.app/#pricing"}, {"@type": "Offer", "name": "Company plan, yearly", "price": "21999", "priceCurrency": "INR", "url": "https://kanch.app/#pricing"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&amp;family=Geist+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"/>
 <link rel="stylesheet" href="design-system/colors_and_type.css"/>
 <style>
+  .opt-shot{margin-top:40px;}
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
   body{background:var(--bg-canvas);color:var(--fg-primary);font-family:var(--font-sans);
@@ -180,6 +189,11 @@
   .feat .fno{font-family:var(--font-mono);font-size:var(--fs-2xs);color:var(--fg-tertiary);letter-spacing:0.04em;}
   .feat .ficon{width:40px;height:40px;border-radius:var(--radius-md);background:var(--glass-50);border:1px solid var(--glass-100);
     display:flex;align-items:center;justify-content:center;color:var(--brand);margin:14px 0 16px;}
+  .guides .feat-grid{grid-template-columns:repeat(4,1fr);}
+  @media(max-width:1000px){.guides .feat-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.guides .feat-grid{grid-template-columns:1fr;}}
+  .guides .feat h3{margin-top:14px;}
+  .guides .feat h3 a{color:var(--fg-link);text-decoration:underline;text-underline-offset:3px;}
   .feat h3{font-family:var(--font-sans);font-weight:600;font-size:var(--fs-xl);letter-spacing:-0.01em;color:var(--ink-900);}
   .feat p{font-size:var(--fs-sm);line-height:1.6;color:var(--fg-secondary);margin-top:8px;}
 
@@ -612,6 +626,7 @@
     .doc3d{transition:none;}
   }
 </style>
+<link rel="stylesheet" href="cutting-plan-preview.css">
 </head>
 <body>
 
@@ -630,10 +645,10 @@
       kanch<span class="dot"></span>
     </a>
     <nav class="nav-links">
-      <a href="#system">The system</a>
       <a href="#features">Features</a>
       <a href="#drawing">Drawing</a>
-      <a href="#inside">Inside</a>
+      <a href="glass-cutting-software.html">Optimizer</a>
+      <a href="#guides">Tools</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -649,6 +664,10 @@
     <a href="#features">Features</a>
     <a href="#drawing">Cutting-plan drawings</a>
     <a href="#inside">Inside the app</a>
+    <a href="glass-cutting-software.html">Glass cutting software</a>
+    <a href="glass-area-calculator.html">Glass sq ft calculator</a>
+    <a href="glass-shop-bill-format.html">Glass bill format</a>
+    <a href="glass-hsn-code-gst-rate.html">Glass HSN codes</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
     <a href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download>↓ Download for Windows</a>
@@ -662,9 +681,9 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow"><span class="mk"></span>Invoice maker · for the glass trade · India</span>
-      <h1>Invoicing,<br/><span class="it">built for glass.</span></h1>
-      <p class="lede">Mixed-fraction inches. Chargeable rules. Polish in running feet. Holes, cutouts, GST, PI numbers — finally an invoice tool that quotes the way your shop does.</p>
+      <span class="eyebrow"><span class="mk"></span>Glass billing software · India</span>
+      <h1>Billing software,<br/><span class="it">built for glass.</span></h1>
+      <p class="lede">Kanch calculates glass bills the way your shop does. Type sizes in mm or mixed-fraction inches. Kanch adds the chargeable size, polish, holes, cutouts and GST.</p>
       <div class="hero-cta">
         <a class="btn btn-primary btn-lg" href="https://app.kanch.app">Open Kanch on the web →</a>
         <a class="btn btn-win btn-lg" href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download>
@@ -680,10 +699,10 @@
         <span class="ti"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Built with glass dealers</span>
       </div>
       <div class="hero-stats">
-        <div class="s"><div class="k" data-count="15">15</div><div class="l">column grid</div></div>
+        <div class="s"><div class="k">15</div><div class="l">column grid</div></div>
         <div class="s"><div class="k">mm · in</div><div class="l">+ mixed fractions</div></div>
         <div class="s"><div class="k">Real-time</div><div class="l">across devices</div></div>
-        <div class="s"><div class="k" data-count="7" data-suffix=" days">7 days</div><div class="l">free, no card</div></div>
+        <div class="s"><div class="k">7 days</div><div class="l">free, no card</div></div>
       </div>
     </div>
 
@@ -729,15 +748,15 @@
 <section class="band alt" id="system">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow muted"><span class="mk"></span>§01 — The system</span>
+      <span class="eyebrow muted"><span class="mk"></span>§01 · The system</span>
       <h2>Built around how glass is <span class="it">actually quoted.</span></h2>
-      <p>Generic invoice apps treat glass like a line item. Kanch treats it like a measurement — fractions and all — and runs the same chargeable, polish, and area math you've been doing on paper.</p>
+      <p>A general invoice app sees glass as a line item. Kanch sees it as a measurement. It does the same chargeable-size, polish and area math that you do on paper.</p>
     </div>
 
     <div class="sys">
       <div class="sys-row">
         <span class="sys-no">01.01</span>
-        <div><h3>Inches & mixed fractions, natively.</h3><p>A dedicated numeric keypad with a ½ key. Type <span class="mono">36</span>, tap <span class="mono">½</span>, pick the fraction — Kanch handles the conversion, area and totals without sending you to a calculator. <span style="color:var(--brand);font-weight:600;">Try it →</span></p></div>
+        <div><h3>Inches and mixed fractions.</h3><p>The number keypad has a ½ key. Type <span class="mono">36</span>, tap <span class="mono">½</span>, then pick the fraction. Kanch calculates the decimal size, the area and the total. You do not need a calculator. <span style="color:var(--brand);font-weight:600;">Try it →</span></p></div>
         <div class="demo">
           <div class="kp" id="kp">
             <div class="kp-screen">
@@ -755,27 +774,27 @@
 
       <div class="sys-row">
         <span class="sys-no">01.02</span>
-        <div><h3>Chargeable rules, the way you bill.</h3><p>Round up. Add a fixed inch value. Snap to multiples of N. Set a rule per glass type and every row gets the chargeable dimension your customer expects.</p></div>
+        <div><h3>Chargeable rules, the way you bill.</h3><p>Round each side up to a multiple, add a fixed value, or add a percentage. Select a rule, and Kanch applies it to the rows that you add. <a href="glass-area-calculator.html" style="color:var(--brand);font-weight:600;">Try the calculator →</a></p></div>
         <div class="demo">
           <div class="meas">
             <div class="ml"><span class="lab">Actual</span><span class="val">35 1/4 × 23 in</span></div>
             <div class="ml c"><span class="lab">Chargeable</span><span class="val">36 × 24 in</span></div>
           </div>
           <div class="row" style="margin-top:14px;gap:8px;flex-wrap:wrap;">
-            <span class="tag rule">add + 2″</span><span class="tag rule">multiple of 3</span><span class="tag actual">min 12″</span>
+            <span class="tag rule">multiple of 3″</span><span class="tag actual">add 2″</span><span class="tag actual">add 5%</span>
           </div>
         </div>
       </div>
 
       <div class="sys-row">
         <span class="sys-no">01.03</span>
-        <div><h3>Polish, holes, cutouts — priced in.</h3><p>Polish on L, B, or both — running feet auto-converted to square feet. Per-hole and per-cutout pricing on the same row. No spreadsheet gymnastics.</p></div>
+        <div><h3>Polish, holes and cutouts on the same row.</h3><p>Select the sides to polish. Kanch calculates the running feet and applies your polish rate. Holes and cutouts have their own rates.</p></div>
         <div class="demo">
           <div class="meas">
-            <div class="ml"><span class="lab">Polish L + B</span><span class="val">14.5 rft → 1.208 sqft</span></div>
+            <div class="ml"><span class="lab">Polish L + B</span><span class="val">14.5 rft × ₹10 = ₹145</span></div>
             <div class="ml"><span class="lab">Holes × 4</span><span class="val">₹100</span></div>
             <div class="ml"><span class="lab">Cutouts × 1</span><span class="val">₹50</span></div>
-            <div class="ml c"><span class="lab">Labor</span><span class="val">₹271.50</span></div>
+            <div class="ml c"><span class="lab">Labor</span><span class="val">₹295</span></div>
           </div>
         </div>
       </div>
@@ -787,46 +806,64 @@
 <section class="band" id="features">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow muted"><span class="mk"></span>§02 — Features</span>
-      <h2>Everything the glass shop floor needs.</h2>
-      <p>Designed in conversation with dealers and manufacturers — not a generic bookkeeping tool with the labels swapped.</p>
+      <span class="eyebrow muted"><span class="mk"></span>§02 · Features</span>
+      <h2>Features for the glass shop floor.</h2>
+      <p>We designed Kanch with glass dealers and manufacturers. Each feature comes from the work of a glass shop.</p>
     </div>
     <div class="feat-grid">
       <article class="feat">
         <span class="fno">F.01 · Invoice</span>
         <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></div>
-        <h3>15-column grid, Excel-grade.</h3>
-        <p>Select cells, copy, paste from your spreadsheet. Keyboard-first navigation, the way the floor expects.</p>
+        <h3>A 15-column grid that works like Excel.</h3>
+        <p>Select cells, then copy and paste from your spreadsheet. You can use the keyboard for the full grid.</p>
       </article>
       <article class="feat">
         <span class="fno">F.02 · Numbering</span>
         <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2"/><path d="M9 12h6M9 16h4"/><path d="M2 9h5v4H2z"/></svg></div>
-        <h3>Auto PI numbering.</h3>
-        <p>Unique, sequential proforma numbers per company. No more handwritten registers and crossed-out IDs.</p>
+        <h3>Automatic PI numbers.</h3>
+        <p>Kanch gives each proforma invoice the next number for your company. You do not need a handwritten register.</p>
       </article>
       <article class="feat">
         <span class="fno">F.03 · Output</span>
         <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></div>
         <h3>Print-ready PDF.</h3>
-        <p>Your logo, bank details, UPI QR, signatures and a calculations footer. One tap to WhatsApp or email.</p>
+        <p>The PDF shows your logo, bank details and UPI QR code. Download it, then send it by WhatsApp or email.</p>
       </article>
       <article class="feat">
         <span class="fno">F.04 · Tax</span>
         <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
-        <h3>GST & admin charges.</h3>
-        <p>CGST + SGST or IGST automatically. Add admin or freight charges per invoice with a single percentage rule.</p>
+        <h3>GST and other charges.</h3>
+        <p>Make a tax invoice with CGST and SGST, or with IGST. Add admin or freight charges as a fixed value or a percentage.</p>
       </article>
       <article class="feat">
         <span class="fno">F.05 · Catalog</span>
         <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 4 20 20M20 4 4 20"/></svg></div>
-        <h3>Glass types & rates.</h3>
-        <p>Tuffon, block, mirror, lacquered — your catalog of types, each with its own chargeable rule and rate per sqft.</p>
+        <h3>Glass types and rates.</h3>
+        <p>Keep a list of your glass types, such as Tuffon, block, mirror and lacquered. Set a rate per sq ft for each type and thickness.</p>
       </article>
       <article class="feat">
         <span class="fno">F.06 · Drawing</span>
         <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
         <h3>Cutting-plan drawings.</h3>
-        <p>Lay out glass panes on an A4 sheet with real dimensions, then append them to the PI PDF as original pages.</p>
+        <p>Put the glass pieces on an A4 page with their real dimensions. Kanch adds the page to the PI PDF.</p>
+      </article>
+      <article class="feat">
+        <span class="fno">F.07 · Delivery</span>
+        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h14v12H1z"/><path d="M15 9h4l4 4v3h-8z"/><circle cx="6" cy="18.5" r="2"/><circle cx="18" cy="18.5" r="2"/></svg></div>
+        <h3>One challan for many invoices.</h3>
+        <p>Select one or more PIs and make one delivery challan. The items stay below their own PI number, so the driver can check them.</p>
+      </article>
+      <article class="feat">
+        <span class="fno">F.08 · Status</span>
+        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-5"/></svg></div>
+        <h3>The status of each order.</h3>
+        <p>Mark a PI as draft, confirmed, processing or completed. You can see which glass is in production and which is delivered.</p>
+      </article>
+      <article class="feat">
+        <span class="fno">F.09 · Dashboard</span>
+        <div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 16v-5M13 16V7M18 16v-8"/></svg></div>
+        <h3>Your month in one screen.</h3>
+        <p>The dashboard shows the total for this month, the PIs in production and the value at each status.</p>
       </article>
     </div>
   </div>
@@ -836,9 +873,9 @@
 <section class="band alt" id="drawing">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow"><span class="mk"></span>§03 — Cutting-plan drawings</span>
+      <span class="eyebrow"><span class="mk"></span>§03 · Cutting-plan drawings</span>
       <h2>Draw the cut. <span class="it">Send it with the bill.</span></h2>
-      <p>The only glass invoicing tool with a real cutting-plan editor built in. Lay your pieces on an A4 sheet at true proportions, label every edge, and Kanch appends the drawing to the PI PDF as original pages — so the shop floor cuts exactly what the customer approved.</p>
+      <p>Kanch has a drawing editor for glass. Put your pieces on an A4 page in true proportion and label each edge. Kanch adds the drawing to the PI PDF, so the customer and the shop floor see the same sizes.</p>
     </div>
     <div class="draw-grid">
       <div class="editor reveal" id="editorMock" aria-label="Cutting-plan editor preview">
@@ -883,19 +920,19 @@
         <div class="draw-feats">
           <div class="draw-feat reveal d1">
             <div class="di"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 9h16M9 3v18"/></svg></div>
-            <div class="dt"><strong>Pieces auto-placed at true scale</strong><span>Pull line items straight from the invoice — each pane lands on the sheet at real proportions, with length-to-breadth locked so a drag never distorts the cut.</span></div>
+            <div class="dt"><strong>Pieces auto-placed at true scale</strong><span>Kanch takes the pieces from the invoice and puts them on the page in proportion. The ratio of length to breadth stays locked when you drag a piece.</span></div>
           </div>
           <div class="draw-feat reveal d1">
             <div class="di"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4"/></svg></div>
-            <div class="dt"><strong>Label every edge — even fractions</strong><span>Show two dimensions or all four, in inches (mixed fractions) or mm. Override any label, flag a cross side, drop a note where it matters.</span></div>
+            <div class="dt"><strong>Labels on each edge, with fractions</strong><span>Show two dimensions or all four, in mixed-fraction inches or mm. You can change a label, mark a cross side and add a note.</span></div>
           </div>
           <div class="draw-feat reveal d2">
             <div class="di"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg></div>
-            <div class="dt"><strong>A full editor — pen, shapes, text, layers</strong><span>Select, pan, pen, brush, line, rectangle, circle, eraser. Undo/redo, copy-paste, multi-select and nudge — keyboard-first, like the grid.</span></div>
+            <div class="dt"><strong>Pen, shapes, text and layers</strong><span>Select, pan, pen, brush, line, rectangle, circle, eraser. You can also undo, redo, copy, paste and move more than one item with the keyboard.</span></div>
           </div>
           <div class="draw-feat reveal d2">
             <div class="di"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M15 2v5h5"/></svg></div>
-            <div class="dt"><strong>Stitched into the PDF you send</strong><span>Multiple A4 pages, appended after the invoice as original pages — the customer approves the exact cut, the floor builds from the same sheet.</span></div>
+            <div class="dt"><strong>Added to the PDF that you send</strong><span>A drawing can have more than one A4 page. The pages come after the invoice in the same PDF.</span></div>
           </div>
         </div>
         <div class="hero-cta" style="margin-top:30px;">
@@ -906,24 +943,41 @@
   </div>
 </section>
 
+<!-- ============ OPTIMIZER ============ -->
+<section class="band" id="optimizer">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="mk"></span>In development · Glass cutting optimizer</span>
+      <h2>More pieces from <span class="it">each sheet.</span></h2>
+      <p>We are building a cutting optimizer into Kanch. It takes the pieces from your PIs and plans the cuts on the sheets that you have. It shows the yield, the profit and the offcuts to keep.</p>
+    </div>
+    <div class="opt-shot"><div class="kp kp-one"><figure class="cp-sheet"><div class="cp-sheet-canvas"><svg class="kp-svg" role="img" aria-label="Cutting layout of one sheet, 96 by 72 inches, with 8 glass pieces" viewBox="0 0 741.1 560"><rect x="8" y="8" width="725.1" height="544" fill="#FFFFFF" stroke="#CFD3D9" rx="2"></rect><rect x="725.4" y="8" width="7.7" height="362.6" fill="#F6F7F8" stroke="#AEB4BD" stroke-dasharray="1 3"></rect><rect x="279.9" y="8" width="453.3" height="116.9" fill="#FDF4EB" stroke="#E08A2E" stroke-dasharray="5 3"></rect><rect x="8" y="370.6" width="360.8" height="181.4" fill="#AEC7E8" stroke="#2A2E35" rx="1"></rect><rect x="368.8" y="370.6" width="360.8" height="181.4" fill="#AEC7E8" stroke="#2A2E35" rx="1"></rect><rect x="8" y="53.2" width="135.9" height="317.4" fill="#FFD8A8" stroke="#2A2E35" rx="1"></rect><rect x="143.9" y="53.2" width="135.9" height="317.4" fill="#FFD8A8" stroke="#2A2E35" rx="1"></rect><rect x="279.9" y="247.7" width="222.8" height="122.8" fill="#B7E4B0" stroke="#2A2E35" rx="1"></rect><rect x="279.9" y="124.9" width="222.8" height="122.8" fill="#B7E4B0" stroke="#2A2E35" rx="1"></rect><rect x="502.6" y="247.7" width="222.8" height="122.8" fill="#B7E4B0" stroke="#2A2E35" rx="1"></rect><rect x="502.6" y="124.9" width="222.8" height="122.8" fill="#B7E4B0" stroke="#2A2E35" rx="1"></rect><text class="m" x="188.4" y="380.1" text-anchor="middle" font-size="8" fill="#0B0E13">47 3/4</text><text class="m" x="12" y="463.8" text-anchor="start" font-size="8" fill="#0B0E13">24</text><text class="s" x="188.4" y="545.2" text-anchor="middle" font-size="8" fill="#0B0E13">Darshan Steel 101 #1</text><text class="m" x="549.2" y="380.1" text-anchor="middle" font-size="8" fill="#0B0E13">47 3/4</text><text class="m" x="372.8" y="463.8" text-anchor="start" font-size="8" fill="#0B0E13">24</text><text class="s" x="549.2" y="545.2" text-anchor="middle" font-size="8" fill="#0B0E13">Darshan Steel 101 #1</text><text class="m" x="76" y="62.8" text-anchor="middle" font-size="8" fill="#0B0E13">18</text><text class="m" x="12" y="214.4" text-anchor="start" font-size="8" fill="#0B0E13">42</text><text class="s" x="76" y="353.3" text-anchor="middle" font-size="8" fill="#0B0E13">Mehta Interiors 102 #2</text><text class="s" x="76" y="363.7" text-anchor="middle" font-size="8" fill="#0B0E13">(42×18)</text><text class="m" x="211.9" y="62.8" text-anchor="middle" font-size="8" fill="#0B0E13">18</text><text class="m" x="147.9" y="214.4" text-anchor="start" font-size="8" fill="#0B0E13">42</text><text class="s" x="211.9" y="353.3" text-anchor="middle" font-size="8" fill="#0B0E13">Mehta Interiors 102 #2</text><text class="s" x="211.9" y="363.7" text-anchor="middle" font-size="8" fill="#0B0E13">(42×18)</text><text class="m" x="391.2" y="257.3" text-anchor="middle" font-size="8" fill="#0B0E13">29 1/2</text><text class="m" x="283.9" y="311.7" text-anchor="start" font-size="8" fill="#0B0E13">16 1/4</text><text class="s" x="391.2" y="363.7" text-anchor="middle" font-size="8" fill="#0B0E13">Patel Aluminium 103 #2</text><text class="m" x="391.2" y="134.5" text-anchor="middle" font-size="8" fill="#0B0E13">29 1/2</text><text class="m" x="283.9" y="188.9" text-anchor="start" font-size="8" fill="#0B0E13">16 1/4</text><text class="s" x="391.2" y="240.9" text-anchor="middle" font-size="8" fill="#0B0E13">Patel Aluminium 103 #2</text><text class="m" x="614" y="257.3" text-anchor="middle" font-size="8" fill="#0B0E13">29 1/2</text><text class="m" x="506.6" y="311.7" text-anchor="start" font-size="8" fill="#0B0E13">16 1/4</text><text class="s" x="614" y="363.7" text-anchor="middle" font-size="8" fill="#0B0E13">Patel Aluminium 103 #2</text><text class="m" x="614" y="134.5" text-anchor="middle" font-size="8" fill="#0B0E13">29 1/2</text><text class="m" x="506.6" y="188.9" text-anchor="start" font-size="8" fill="#0B0E13">16 1/4</text><text class="s" x="614" y="240.9" text-anchor="middle" font-size="8" fill="#0B0E13">Patel Aluminium 103 #2</text><text class="s" transform="translate(729.3 247.7) rotate(-90)" y="2.3" text-anchor="middle" font-size="6.8" fill="#6B7280">1×48</text><text class="s" x="506.5" y="69" text-anchor="middle" font-size="8" fill="#9A5710">60×15 1/2</text></svg></div><div class="cp-sheet-info"><div class="cp-sheet-title">Sheet 2<span class="cp-sheet-yield">82.8% yield</span></div><div class="meta cp-sheet-meta">96 × 72 in · tolerance 0 mm · 8 pieces</div><table class="cp-glass-table"><colgroup><col style="width: 18%;"><col style="width: 18%;"><col style="width: 10%;"><col style="width: 30%;"><col style="width: 16%;"><col style="width: 8%;"></colgroup><thead><tr><th class="r">L1 (in)</th><th class="r">L2 (in)</th><th class="r">Qty</th><th>Customer</th><th>PI No</th><th class="r">Sr No</th></tr></thead><tbody><tr><td class="r mono">47 3/4</td><td class="r mono">24</td><td class="r mono">2</td><td>Darshan Steel</td><td>101</td><td class="r mono">1</td></tr><tr><td class="r mono">42</td><td class="r mono">18</td><td class="r mono">2</td><td>Mehta Interiors</td><td>102</td><td class="r mono">2</td></tr><tr><td class="r mono">29 1/2</td><td class="r mono">16 1/4</td><td class="r mono">4</td><td>Patel Aluminium</td><td>103</td><td class="r mono">2</td></tr><tr class="cp-glass-total"><td colspan="2"></td><td class="r mono">8</td><td colspan="3">Total</td></tr></tbody></table><div class="cp-off-cols"><div class="cp-off-group"><div class="cp-off-head">Kept offcuts (in)</div><div class="cp-off-row"><span class="mono">60 × 15 1/2</span><span class="mono meta">6.45 sqft</span></div></div><div class="cp-off-group"><div class="cp-off-head">Discarded (in)</div><div class="cp-off-row"><span class="mono">1/2 × 72</span><span class="mono meta">0.24 sqft</span></div><div class="cp-off-row"><span class="mono">1 × 48</span><span class="mono meta">0.34 sqft</span></div><div class="cp-off-row"><span class="mono">96 × 6</span><span class="mono meta">3.99 sqft</span></div></div></div></div></figure></div>
+      <p class="kp-note">One sheet from the Cutting Plan screen, with sample customers. The optimizer made this layout. The orange part is the offcut to keep.</p>
+    </div>
+    <div class="hero-cta" style="margin-top:26px;">
+      <a class="btn btn-primary" href="glass-cutting-software.html">See the full Cutting Plan screen →</a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ INSIDE ============ -->
 <section class="band" id="inside">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow muted"><span class="mk"></span>§04 — Inside the app</span>
+      <span class="eyebrow muted"><span class="mk"></span>§04 · Inside the app</span>
       <h2>From first row to <span class="it">finished document.</span></h2>
-      <p>Open a new PI, pick the customer, type a row — Kanch does the rest, live. The same invoice becomes a <b>Proforma</b>, a <b>Delivery Challan</b>, or a <b>GST Tax Invoice</b>: branded, banked and ready to send. Hover the stack to bring each one forward.</p>
+      <p>Open a new PI, type the customer name and add a row. Kanch calculates the totals as you type. You can make a <b>proforma invoice</b>, a <b>delivery challan</b> and a <b>GST tax invoice</b> from the same data.</p>
     </div>
     <div class="inside-grid">
       <div class="steps">
-        <div class="step"><span class="n">01</span><div class="b"><strong>PI / 26-27 / 002 — Darshan Steel</strong><span>The customer picker remembers your regulars.</span></div></div>
-        <div class="step"><span class="n">02</span><div class="b"><strong>8 items · 68.000 sqft · ₹10,200.00</strong><span>Totals reflow on every keystroke.</span></div></div>
-        <div class="step"><span class="n">03</span><div class="b"><strong>Standard Rate selected</strong><span>Switch to GST, admin-charge or custom rule sets per invoice.</span></div></div>
-        <div class="step"><span class="n">04</span><div class="b"><strong>Custom keypad, with ½</strong><span>Mixed-fraction inches without leaving the row.</span></div></div>
-        <div class="step"><span class="n">05</span><div class="b"><strong>One-tap Done → PDF</strong><span>Branded, banked, ready to send.</span></div></div>
+        <div class="step"><span class="n">01</span><div class="b"><strong>PI / 26-27 / 002 · Darshan Steel</strong><span>Type the customer or project name. You can search for it later.</span></div></div>
+        <div class="step"><span class="n">02</span><div class="b"><strong>8 items · 68.000 sqft · ₹10,200.00</strong><span>The totals change as you type.</span></div></div>
+        <div class="step"><span class="n">03</span><div class="b"><strong>Standard Rate selected</strong><span>Select the chargeable rule for the rows that you add.</span></div></div>
+        <div class="step"><span class="n">04</span><div class="b"><strong>Custom keypad, with ½</strong><span>Type mixed-fraction inches in the row.</span></div></div>
+        <div class="step"><span class="n">05</span><div class="b"><strong>One click → PDF</strong><span>The PDF has your logo and bank details.</span></div></div>
       </div>
       <div class="docstack" id="docstack" data-pin="pi" role="group" aria-label="Three document types from one invoice">
-        <div class="hint3d"><span class="pulse"></span> Hover a sheet — or tap a tab — to bring it forward</div>
+        <div class="hint3d"><span class="pulse"></span> Point to a sheet, or tap a tab, to see it</div>
 
         <!-- GST Tax Invoice (back) -->
         <div class="doc3d d-gst" data-doc="gst" tabindex="0" aria-label="GST Tax Invoice preview">
@@ -939,9 +993,9 @@
               <div class="tr"><span class="nm">Tuffon 12mm · toughened</span><span class="rr">7007</span><span class="rr">3,600</span><span class="rr">648</span></div>
               <div class="tr"><span class="nm">Lacquered 5mm</span><span class="rr">7005</span><span class="rr">3,975</span><span class="rr">716</span></div>
               <div class="tr"><span class="nm">Mirror 6mm</span><span class="rr">7009</span><span class="rr">2,525</span><span class="rr">455</span></div>
-              <div class="tr"><span class="nm">Frosted 8mm</span><span class="rr">7005</span><span class="rr">4,500</span><span class="rr">810</span></div>
+              <div class="tr"><span class="nm">Frosted 8mm</span><span class="rr">7006</span><span class="rr">4,500</span><span class="rr">810</span></div>
               <div class="tr"><span class="nm">Clear float 10mm</span><span class="rr">7005</span><span class="rr">1,575</span><span class="rr">284</span></div>
-              <div class="tr ttl"><span class="nm">TTL</span><span class="rr">—</span><span class="rr">16,600</span><span class="rr">2,988</span></div>
+              <div class="tr ttl"><span class="nm">TTL</span><span class="rr"></span><span class="rr">16,600</span><span class="rr">2,988</span></div>
             </div>
             <div class="sum">
               <div class="sl"><span>Taxable value</span><span><b>₹16,600</b></span></div>
@@ -975,7 +1029,7 @@
               <div class="tr ttl"><span class="nm">Total</span><span class="rr">14</span><span class="rr">107.8</span></div>
             </div>
             <div class="sum">
-              <div class="sl"><span>Goods delivered — no payment due on this document.</span></div>
+              <div class="sl"><span>Goods delivered. No payment is due on this document.</span></div>
               <div class="sign"><div class="s">Receiver's signature</div><div class="s">For Sharma Glass Works</div></div>
             </div>
           </div>
@@ -1026,9 +1080,9 @@
 <section class="band alt" id="download">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow muted"><span class="mk"></span>§05 — Available on</span>
+      <span class="eyebrow muted"><span class="mk"></span>§05 · Available on</span>
       <h2>Web for the floor. <span class="it">Windows</span> for the desk.</h2>
-      <p>One account, everywhere. Kanch runs in any browser — desktop-first, responsive down to the phone in your pocket — and ships as a native Windows app for the back office. Start on the shop tablet, finish on the desktop, send from your phone in the car.</p>
+      <p>Use one account on all your devices. Kanch runs in the browser on a computer, a tablet or a phone. There is also a Windows app for the office.</p>
     </div>
 
     <div class="winfeat reveal">
@@ -1038,11 +1092,11 @@
       <div class="wbody">
         <span class="tag">New · Desktop app</span>
         <h3>Kanch for Windows</h3>
-        <p>The full app, installed — opens in a click, keeps working when the shop Wi-Fi drops, and syncs the moment you're back online. Same grid, same fractions, same PDFs as the web.</p>
+        <p>The Windows app has the same grid, fractions and PDFs as the web app. It installs new versions automatically. It needs an internet connection to keep your invoices in sync.</p>
         <div class="meta">
           <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Installs in seconds</span>
           <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Auto-updates</span>
-          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Works offline</span>
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Syncs with the web app</span>
         </div>
       </div>
       <div class="wcta">
@@ -1058,19 +1112,19 @@
       <div class="dev">
         <div class="di"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
         <h3>Desktop web</h3>
-        <p>Laptop & desktop — the full 15-column grid, side panels and drawing editor.</p>
+        <p>Use the full 15-column grid, the side panels and the drawing editor.</p>
         <a class="lk" href="https://app.kanch.app">app.kanch.app ↳</a>
       </div>
       <div class="dev">
         <div class="di"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="10" y1="18" x2="14" y2="18"/></svg></div>
         <h3>Tablet web</h3>
-        <p>The shop-floor companion — collapse the rail, scroll the grid, tap the fraction keypad.</p>
+        <p>Scroll the grid and tap the fraction keypad on the shop floor.</p>
         <a class="lk" href="https://app.kanch.app">open on tablet ↳</a>
       </div>
       <div class="dev">
         <div class="di"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg></div>
         <h3>Mobile web</h3>
-        <p>Rows become cards, the keypad pins to the bottom — invoice from anywhere.</p>
+        <p>The keypad stays at the bottom of the screen. Use a tablet or a computer for the drawing editor.</p>
         <a class="lk" href="https://app.kanch.app">browse on phone ↳</a>
       </div>
     </div>
@@ -1081,9 +1135,9 @@
 <section class="band" id="pricing">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow muted"><span class="mk"></span>§06 — Pricing</span>
+      <span class="eyebrow muted"><span class="mk"></span>§06 · Pricing</span>
       <h2>Start free. Then about <span class="it">₹60 a day.</span></h2>
-      <p>Open the web app and start invoicing — no card, no signup wall — for 7 days. After that, one simple plan from <b style="color:var(--fg-primary);">₹1,833/mo</b> — less than the price of a single toughened pane, for your whole shop.</p>
+      <p>Sign in with Google and use Kanch free for 7 days. You do not need a card. After the trial, the plan costs <b style="color:var(--fg-primary);">₹1,833 a month</b> when you pay yearly, or ₹2,199 a month when you pay monthly.</p>
       <div class="bill-toggle reveal" id="billToggle" role="group" aria-label="Billing period">
         <button type="button" data-bill="monthly">Monthly</button>
         <button type="button" data-bill="annual" class="on">Annual <span class="save">Save 17%</span></button>
@@ -1093,23 +1147,23 @@
       <div class="price">
         <span class="pn">Free trial</span>
         <div class="pp"><span class="amt">₹0</span><span class="per">/ 7 days</span></div>
-        <p class="pd">Everything in Kanch, no card required. See if it fits the way your shop quotes.</p>
+        <p class="pd">Use Kanch for 7 days without a card. Make sure that it agrees with how your shop quotes.</p>
         <ul>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Unlimited proforma invoices</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Full 15-column grid & fractions</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Branded PDF with UPI QR</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>All the features of the paid plan</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Proforma invoices, GST invoices and challans</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>PDF with your logo and UPI QR</li>
         </ul>
         <a class="btn btn-ghost" href="https://app.kanch.app">Start free →</a>
-        <div class="note">No card · no signup wall</div>
+        <div class="note">No card · sign in with Google</div>
       </div>
       <div class="price feat-plan" id="companyPlan">
         <span class="save-pill" id="planSave">Save 17% · billed yearly</span>
         <span class="pn">Company</span>
         <div class="pp"><span class="was" id="planWas">₹2,199</span><span class="amt" id="planAmt">₹1,833</span><span class="per">/ mo</span></div>
         <div class="billed" id="planBilled">billed <b>₹21,999</b>/year · about ₹60/day</div>
-        <p class="pd">For the working glass shop — every device, every quote, real-time sync across the team.</p>
+        <p class="pd">For a glass shop that makes quotes each day, on all its devices.</p>
         <ul>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Everything in the free trial</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Unlimited proforma invoices</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>GST tax invoices & delivery challans</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Cutting-plan drawings on the PDF</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Real-time sync across devices</li>
@@ -1121,46 +1175,83 @@
   </div>
 </section>
 
+<!-- ============ TOOLS & GUIDES ============ -->
+<section class="band guides" id="guides">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow muted"><span class="mk"></span>Free tools and guides</span>
+      <h2>Tools for the glass trade.</h2>
+      <p>You can use these pages without an account.</p>
+    </div>
+    <div class="feat-grid">
+      <article class="feat">
+        <span class="fno">Preview</span>
+        <h3><a href="glass-cutting-software.html">Glass cutting software</a></h3>
+        <p>See the Cutting Plan screen that we are building, with a sample order on two sheets.</p>
+      </article>
+      <article class="feat">
+        <span class="fno">Calculator</span>
+        <h3><a href="glass-area-calculator.html">Glass sq ft calculator</a></h3>
+        <p>Calculate the actual area, chargeable size, polish running feet, weight and price of a glass piece.</p>
+      </article>
+      <article class="feat">
+        <span class="fno">Guide</span>
+        <h3><a href="glass-hsn-code-gst-rate.html">Glass HSN codes and GST rates</a></h3>
+        <p>Find the HSN code for float glass, toughened glass, laminated glass, mirrors and insulating units.</p>
+      </article>
+      <article class="feat">
+        <span class="fno">Excel format</span>
+        <h3><a href="glass-shop-bill-format.html">Glass shop bill format</a></h3>
+        <p>Download a free Excel format for a glass quotation or bill, with sq ft and GST formulas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ============ FAQ ============ -->
 <section class="band alt" id="faq">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow muted"><span class="mk"></span>§07 — Questions</span>
-      <h2>Things glass people ask us.</h2>
-      <p>Can't find what you're looking for? Email <a href="mailto:kanch.help@gmail.com" style="color:var(--fg-link);font-weight:500;">kanch.help@gmail.com</a> — we read every message.</p>
+      <span class="eyebrow muted"><span class="mk"></span>§07 · Questions</span>
+      <h2>Questions from glass shops.</h2>
+      <p>If your question is not here, email <a href="mailto:kanch.help@gmail.com" style="color:var(--fg-link);font-weight:500;">kanch.help@gmail.com</a>. We read each message.</p>
     </div>
     <div class="faq">
       <details open>
-        <summary><span class="qn">Q.01</span>Does Kanch handle mm and inches in the same invoice?<span class="pm">+</span></summary>
-        <div class="ans">Toggle units per invoice — chargeable rules, polish and rate calculations all follow the unit you're working in. Inches accept mixed fractions (e.g. <span class="mono">36 3/16</span>); mm accepts decimals.</div>
+        <summary><span class="qn">Q.01</span>Can I use mm and inches in Kanch?<span class="pm">+</span></summary>
+        <div class="ans">You select mm or inches for each invoice. The chargeable rules, polish and rates then use that unit. Inches accept mixed fractions, for example <span class="mono">36 3/16</span>. Millimetres accept decimals.</div>
       </details>
       <details>
-        <summary><span class="qn">Q.02</span>How do chargeable dimension rules work?<span class="pm">+</span></summary>
-        <div class="ans">Per glass type, define how the actual cut becomes the billed dimension: add a fixed value (e.g. +2″), round to a multiple of N, set a minimum, or combine them. Kanch applies the rule to every row and shows both actual and chargeable side by side.</div>
+        <summary><span class="qn">Q.02</span>How do the chargeable size rules work?<span class="pm">+</span></summary>
+        <div class="ans">A rule changes the actual size into the size that you bill. A rule can round each side up to a multiple, add a fixed value, or add a percentage. The grid shows the actual size and the chargeable size together. Our <a href="glass-area-calculator.html" style="color:var(--fg-link);font-weight:500;">glass sq ft calculator</a> shows an example.</div>
       </details>
       <details>
         <summary><span class="qn">Q.03</span>Will my data sync across devices?<span class="pm">+</span></summary>
-        <div class="ans">Yes. One Kanch account works across desktop, tablet and mobile browsers. Invoices, customers, glass catalog and company details sync in real time, and pending edits flush on reconnect after a network drop.</div>
+        <div class="ans">Yes. One Kanch account works on computers, tablets and phones. Your invoices, challans, glass rates and company details sync in real time.</div>
       </details>
       <details>
         <summary><span class="qn">Q.04</span>Can I add my logo, GST and UPI details to PDFs?<span class="pm">+</span></summary>
-        <div class="ans">Your company profile holds your logo, address, GSTIN, bank details and UPI ID (with QR). Every PDF Kanch generates includes them, along with a calculations footer your customers can verify.</div>
+        <div class="ans">Your company profile holds your logo, address, GSTIN, bank details and UPI ID (with QR). Kanch puts them on the PDFs that it makes.</div>
       </details>
       <details>
         <summary><span class="qn">Q.05</span>Is there a free trial?<span class="pm">+</span></summary>
-        <div class="ans">Open the web app and start invoicing — no card, no signup wall — for 7 days. The Company plan is ₹2,199/month after the trial ends.</div>
+        <div class="ans">Yes. Sign in with Google and use Kanch free for 7 days without a card. After the trial, the Company plan costs ₹2,199 a month, or ₹21,999 a year.</div>
       </details>
       <details>
-        <summary><span class="qn">Q.06</span>Can I import my existing customers and glass rates?<span class="pm">+</span></summary>
-        <div class="ans">Paste from any spreadsheet. The 15-column grid accepts the same copy-paste shape as Excel and Google Sheets.</div>
+        <summary><span class="qn">Q.06</span>Can I paste data from Excel?<span class="pm">+</span></summary>
+        <div class="ans">Yes. You can copy rows from Excel or Google Sheets and paste them into the invoice grid.</div>
       </details>
       <details>
         <summary><span class="qn">Q.07</span>What is the cutting-plan drawing feature?<span class="pm">+</span></summary>
-        <div class="ans">A built-in editor that lays your invoice's glass pieces on an A4 sheet at true proportions — length-to-breadth locked so the cut never distorts. Label any edge in mixed-fraction inches or mm, annotate with pen, shapes and text across multiple pages, and Kanch appends the drawing to the PI PDF as original pages. The shop floor cuts exactly what the customer approved.</div>
+        <div class="ans">It is an editor that puts the glass pieces of an invoice on an A4 page in true proportion. You can label each edge in mixed-fraction inches or mm. You can also add shapes, text and notes. Kanch adds the drawing to the PI PDF.</div>
       </details>
       <details>
         <summary><span class="qn">Q.08</span>Is there a Windows desktop app?<span class="pm">+</span></summary>
-        <div class="ans">Yes — a native Windows app with the same grid, fractions and PDFs as the web. It installs in seconds, keeps working when the shop Wi-Fi drops, auto-updates, and syncs the moment you're back online. <a href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download style="color:var(--fg-link);font-weight:500;">Download the .exe →</a></div>
+        <div class="ans">Yes. The Windows app has the same grid, fractions and PDFs as the web app. It installs new versions automatically. It needs an internet connection. <a href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download style="color:var(--fg-link);font-weight:500;">Download the .exe →</a></div>
+      </details>
+      <details>
+        <summary><span class="qn">Q.09</span>Does Kanch have a glass cutting optimizer?<span class="pm">+</span></summary>
+        <div class="ans">Not yet. The optimizer is in development. Today, Kanch has cutting-plan drawings that you make by hand. Read <a href="glass-cutting-software.html" style="color:var(--fg-link);font-weight:500;">how the glass cutting optimizer works</a> and ask for early access.</div>
       </details>
     </div>
   </div>
@@ -1169,8 +1260,8 @@
 <!-- ============ FINAL CTA ============ -->
 <section class="cta">
   <div class="wrap">
-    <h2>Stop billing like it's <span class="it">2003.</span></h2>
-    <p>Open Kanch in your browser and make your first invoice in five minutes. If you love it, sign up for your company.</p>
+    <h2>Make your next glass bill <span class="it">in Kanch.</span></h2>
+    <p>Open Kanch in your browser and sign in with Google. The first 7 days are free.</p>
     <div class="hero-cta">
       <a class="btn btn-primary btn-lg" href="https://app.kanch.app">Open the web app →</a>
       <a class="btn btn-win btn-lg" href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download>
@@ -1195,7 +1286,7 @@
           </svg>
           kanch<span class="dot"></span>
         </a>
-        <p>Invoicing for the glass trade. Made for shops that bill in fractions, polish edges and quote on the floor.</p>
+        <p>Billing software for the glass trade. Made for shops that bill in fractions and polish edges.</p>
       </div>
       <div class="foot-col">
         <h4>Product</h4>
@@ -1204,10 +1295,14 @@
         <a href="#drawing">Cutting-plan drawings</a>
         <a href="#inside">Inside the app</a>
         <a href="#pricing">Pricing</a>
+        <a href="glass-cutting-software.html">Glass cutting software</a>
         <a href="https://github.com/G-Shack/kanch-desktop-releases/releases/latest/download/Kanch-Setup.exe" download>Download for Windows</a>
       </div>
       <div class="foot-col">
         <h4>Support</h4>
+        <a href="glass-area-calculator.html">Glass sq ft calculator</a>
+        <a href="glass-shop-bill-format.html">Glass bill format</a>
+        <a href="glass-hsn-code-gst-rate.html">Glass HSN codes</a>
         <a href="support.html">Help center</a>
         <a href="support.html#faq">FAQ</a>
         <a href="mailto:kanch.help@gmail.com">kanch.help@gmail.com</a>
@@ -1365,25 +1460,6 @@
       entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
     els.forEach(function(el){ io.observe(el); });
-  })();
-
-  /* ---- hero stat count-up ---- */
-  (function(){
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var nums = document.querySelectorAll('[data-count]');
-    nums.forEach(function(el){
-      var target = +el.getAttribute('data-count'), suffix = el.getAttribute('data-suffix') || '';
-      if(reduce){ el.textContent = target + suffix; return; }
-      var start = null, dur = 950;
-      function step(ts){
-        if(!start) start = ts;
-        var p = Math.min((ts - start) / dur, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased) + suffix;
-        if(p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    });
   })();
 </script>
 

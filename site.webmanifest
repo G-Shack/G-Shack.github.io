@@ -1,16 +1,14 @@
 {
-  "name": "Kanch - Glass Invoice Maker",
+  "name": "Kanch - Glass Billing Software",
   "short_name": "Kanch",
-  "description": "Invoicing built for India's glass trade.",
+  "description": "Billing software for the glass trade in India.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FAF9F6",
   "theme_color": "#0D5853",
   "icons": [
-    {
-      "src": "design-system/assets/logo-mark.svg",
-      "type": "image/svg+xml",
-      "sizes": "any"
-    }
+    { "src": "/assets/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/assets/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/design-system/assets/logo-mark.svg", "type": "image/svg+xml", "sizes": "any" }
   ]
 }

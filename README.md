@@ -1,16 +1,26 @@
-# www.kanch.app — Kanch marketing site
+# kanch.app: Kanch marketing site
 
-Static landing + legal pages for **Kanch — Glass Invoice Maker**, served via
-GitHub Pages at https://www.kanch.app/. The web app itself lives at
-https://app.kanch.app.
+Static site for Kanch. GitHub Pages serves it at https://kanch.app/. The host
+`www.kanch.app` redirects to `kanch.app`, so all canonical URLs use `kanch.app`.
+The web app is at https://app.kanch.app.
 
 ## Structure
-- `index.html` — landing page (built on the Kanch design system).
-- `privacy.html`, `terms.html`, `support.html` — legal / support pages.
-- `kanch-shared.css` — shared styles for the legal/support pages.
-- `design-system/` — brand tokens (`colors_and_type.css`) + logo assets.
-- `site.webmanifest`, `CNAME`, `.nojekyll` — Pages / PWA config.
+- `index.html`: landing page.
+- `glass-area-calculator.html`: free calculator.
+- `glass-cutting-software.html`, `cutting-plan-preview.css`: preview of the Cutting Plan screen. The markup and styles are an export of the real `CuttingPlanEditor` in `kanch-react`. Export them again when that screen changes. Do not draw a different screen here.
+- `glass-shop-bill-format.html`, `glass-hsn-code-gst-rate.html`: guides.
+- `privacy.html`, `terms.html`, `support.html`: legal and support pages.
+- `kanch-shared.css`: styles for all pages except the landing page.
+- `design-system/`: brand tokens and logos.
+- `assets/`: PNG icons, the social image and the Excel bill format.
+- `robots.txt`, `sitemap.xml`, `404.html`: files for search engines.
+- `<32 hex characters>.txt`: IndexNow key (Bing). The file must stay public.
+
+## Rules
+- When you add a page, add it to `sitemap.xml` and link to it from a page.
+- Give each page a unique title, description and `kanch.app` canonical URL.
+- Do not claim a feature that the live app does not have.
+- When you check the GST rates again, change the date on the HSN page.
 
 ## Deploy
-Push to `main` — GitHub Pages builds and publishes automatically. `CNAME` pins
-the `www.kanch.app` custom domain; `.nojekyll` disables Jekyll processing.
+Push to `main`. GitHub Pages publishes the site automatically.
