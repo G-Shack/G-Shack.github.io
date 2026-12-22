@@ -48,7 +48,7 @@
   .eyebrow.muted .mk{background:var(--ink-300);box-shadow:0 0 0 4px var(--ink-50);}
 
   /* ---------- nav ---------- */
-  header.nav{position:sticky;top:0;z-index:50;background:rgba(250,249,246,0.82);
+  header.nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,0.82);
     backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--border-subtle);}
   .nav-in{display:flex;align-items:center;gap:28px;height:64px;}
   .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:var(--fs-xl);
@@ -459,7 +459,7 @@
      Only the inner .sheet transforms; the .doc3d hit-box never
      moves → no hover jitter.
      ============================================================ */
-  .docstack{position:relative;width:100%;max-width:440px;margin:0 auto;height:540px;}
+  .docstack{position:relative;isolation:isolate;width:100%;max-width:440px;margin:0 auto;height:540px;}
   .docstack .hint3d{position:absolute;top:-30px;left:0;font-family:var(--font-sans);font-size:var(--fs-2xs);
     font-weight:600;color:var(--fg-tertiary);display:inline-flex;align-items:center;gap:7px;z-index:5;}
   .docstack .hint3d .pulse{width:6px;height:6px;border-radius:50%;background:var(--brand);animation:dotpulse 2s var(--ease-out) infinite;}

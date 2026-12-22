@@ -115,6 +115,13 @@ a:hover { color: var(--ink); }
 }
 .nav-back:hover { background: var(--brand-hover); color: var(--fg-on-brand); }
 @media (max-width: 720px) { .nav-links { display: none; } }
+/* Tool and guide pages: the "Home" link stays visible when the other links hide. */
+.nav-home a { color: var(--ink-900); font-weight: 600; white-space: nowrap; }
+@media (max-width: 860px) {
+  .nav-links.has-home { display: flex; }
+  .nav-links.has-home li:not(.nav-home) { display: none; }
+}
+@media (max-width: 360px) { .nav-back { padding: 8px 10px; font-size: 12px; } }
 
 /* ───── Page header band ───── */
 .page-header {
